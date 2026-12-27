@@ -11,8 +11,17 @@ const open = async (page: Page, time: string, path = '/') => {
 };
 const NIGHT = '2026-12-27T22:00:00';
 
-/** Lets the page's own clock run, so that frames are drawn. */
-const settle = (page: Page) => page.clock.runFor(1000);
+/** Lets the page's own clock run until the names on the sky stand still. The browser tells of changed sizes in its own time, not by that clock. */
+async function settle(page: Page): Promise<void> {
+  const places = () => page.locator('#labels').evaluate((e) => [...e.children].map((c) => (c as HTMLElement).style.transform).join());
+  for (let still = 0, before = ''; still < 3;) {
+    await page.clock.runFor(500);
+    await page.evaluate(() => new Promise((done) => { const { port1, port2 } = new MessageChannel(); port1.onmessage = done; port2.postMessage(0); }));
+    const now = await places();
+    still = now === before ? still + 1 : 0;
+    before = now;
+  }
+}
 
 async function find(page: Page, name: string): Promise<void> {
   await page.locator('#search-button').click();
