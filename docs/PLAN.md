@@ -29,12 +29,13 @@ It opens straight on the real sky above Kanchrapara, at this moment. Four places
 The sky fills the screen, and everything else stays quiet around it.
 
 - **Colour:** near-black and soft white, with one calm blue that only marks what can be tapped or is selected. Reading pages follow the phone's light or dark setting. The sky itself stays dark.
-- **Type:** Inter, with Hind Siliguri for Bengali. No text under 12 px, most of it 15 px or more.
+- **Type:** Inter. No text under 12 px, most of it 15 px or more.
 - **No decoration:** no frames, textures or glow. Space and size do the separating.
 - **One thing at a time:** a card slides up from the bottom and goes away with a swipe or a tap on the sky.
 - **Plain words:** "Low in the east", not "altitude 17°, azimuth 82°". The exact numbers are one tap further in.
 - **Red night mode:** the whole screen turns dim red, so that eyes stay used to the dark outdoors.
-- **Reach:** the main controls sit where a thumb reaches, each at least 44 px. Bengali and English are equal from the first version.
+- **Reach:** the main controls sit where a thumb reaches, each at least 44 px.
+- **Language:** English only, until the owner explicitly brings Bengali back (owner, 2026-12-27).
 
 The plan's drawing shows three phone screens for Kanchrapara at 10 pm on 27 December 2026:
 
@@ -60,7 +61,6 @@ The plan's drawing shows three phone screens for Kanchrapara at 10 pm on 27 Dece
 - "What you would see by going outside" therefore means the true places, not the true brightness. The site does not claim more.
 - Uranus and Neptune, and the faintest stars, are drawn though the eye cannot see them from a town. The planets' cards say "You need a telescope" or "binoculars".
 - The line has a button, "See tonight", which moves the time to when it is dark.
-- Bengali, first draft: "এখন দিন। তারাগুলো আকাশেই আছে, কিন্তু এখন দেখা যায় না।"
 - A drawn daylight sky was the alternative. It would hide the stars for half of all visits, and the owner found Khagola's first one tacky.
 
 ### 2. Repeating the trial against the Rashtriya Panchang
@@ -83,7 +83,7 @@ The plan's drawing shows three phone screens for Kanchrapara at 10 pm on 27 Dece
 
 ### Step 1. The sky
 
-The new site is live with the new look, real positions, named stars, constellations, time, place and Bengali.
+The new site is live with the new look, real positions, named stars, constellations, time and place.
 
 **Done when** positions match a second, independent source and it runs smoothly on the owner's phone.
 
@@ -122,7 +122,7 @@ The new site is live with the new look, real positions, named stars, constellati
 | A location rule is lost in the copy | Khagola's privacy tests come with the code |
 | Dark sky at noon taken for a fault | The daytime line |
 
-**Tests before the phone:** the owner's seven bodies for 2 January 2027, 5:00 am; about 120 years and four places against DE440; stars against Skyfield; sizes, screenshots and both languages.
+**Tests before the phone:** the owner's seven bodies for 2 January 2027, 5:00 am; about 120 years and four places against DE440; stars against Skyfield; sizes and screenshots.
 
 **On the owner's phone**
 
@@ -132,7 +132,7 @@ The new site is live with the new look, real positions, named stars, constellati
 4. By day, does it say that it is daytime?
 5. Tap the place, "Use my location", Continue. The phone should ask only now. Reload: it should be back at Kanchrapara.
 6. Turn the phone on its side. Is anything cut off?
-7. Switch to Bengali. Does it read naturally? Try red night mode in the dark.
+7. Try red night mode in the dark.
 
 ### Step 2. Today and Events
 
@@ -163,7 +163,7 @@ The panjika, eclipses, moon phases, close pairs and meteor showers.
 | Panchang data published by mistake | The five points above |
 | Finding events holds up the page | Work in short slices, and fetch the code when the panel opens |
 
-**On the owner's phone:** compare a day in Today with a Bisuddhasiddhanta panjika or a newspaper. Open Events, tap the next full moon and an eclipse, and see that the sky goes to that moment and back. Read it all once in Bengali.
+**On the owner's phone:** compare a day in Today with a Bisuddhasiddhanta panjika or a newspaper. Open Events, tap the next full moon and an eclipse, and see that the sky goes to that moment and back.
 
 ### Step 3. Point at the sky
 
@@ -276,7 +276,7 @@ From https://github.com/khagola-sky/khagola-sky.github.io at commit `1e3d87f` (2
 | `src/sky/look.ts` | Drag, pinch and glide | 1 |
 | `src/ui/pace.ts` | Fewer pixels on slow phones, full sharpness at rest | 1 |
 | `src/ui/dialog.ts`, `dom.ts`, `make.ts` | Panels that also work on old iPhones | 1 |
-| `src/ui/text.ts`, `src/text/bn.ts`, `src/text/page.ts` | English and Bengali through one function, and the Bengali page made by the build | 1 |
+| `src/ui/text.ts` | All words through one function. Its Bengali half is left out | 1 |
 | `src/location/session.ts` | The only code that reads the location, with its rules. Its live mode stays unused until step 3 | 1 |
 | `src/data/cities.ts`, `towns.ts`, `find-town.ts`, `scripts/towns.py` | The town list, from GeoNames. The comment on Ujjain's meridian goes | 1 |
 | `src/assets/milky-way.webp` | Made from ESO's panorama. Terms are clear | 1 |
@@ -295,16 +295,15 @@ From https://github.com/khagola-sky/khagola-sky.github.io at commit `1e3d87f` (2
 | File | What changes | Step |
 |---|---|---|
 | `index.html`, `src/style.css`, `src/main.ts` | The way they load and measure the screen stays. Look, layout and words are new | 1 |
-| `package.json`, `package-lock.json`, `vite.config.ts` | Name, fonts and the Bengali page's own details | 1 |
+| `package.json`, `package-lock.json`, `vite.config.ts` | Name and fonts. The Bengali page is left out | 1 |
 | `.github/workflows/pages.yml`, `browsers.yml` | The Windows test of the cosmos comes back in step 5, for Space | 1 |
 | `src/sky/frame.ts` | Vectors and directions stay. The Surya Siddhanta's places and stars go, and positions come from the new core | 1 |
 | `src/sky/scene.ts`, `src/sky/shaders.ts` | The drawing stays. Threads, text stars, daylight and glow go. Constellation lines and star colours are added | 1 |
-| `src/text/words-bn.ts` | Written again for the new site | 1 |
 | `src/ui/place-dialog.ts`, `format.ts`, `names.ts`, `card.ts`, `facts.ts`, `table.ts`, `tape.ts` | New look and content. The strip of time becomes the plan's slider | 1 |
 | `src/sky/tonight.ts` | From a tour of the grahas to the line on what to look for tonight | 1 and 2 |
 | `scripts/sky-data.py` | Makes all stars to the eye's limit, with distance, colour and number, not only faint ones | 1 |
 | `public/licences.txt`, `robots.txt`, `sitemap.xml` | Our credits and address | 1 |
-| `tests/sky/frame.test.ts`, `tests/text/words.test.ts`, `search.test.ts`, `tests/ui/format.test.ts` | New expected values | 1 |
+| `tests/sky/frame.test.ts`, `tests/ui/format.test.ts` | New expected values | 1 |
 | `tests/ui/app.spec.ts`, `privacy.spec.ts`, `sizes.spec.ts` | The same rules and screen sizes on the new screens | 1 |
 | `src/engine/divisions.ts`, `names.ts` | Dividing the zodiac and the names stay as an idea. The longitudes are new | 2 |
 | `src/panjika/bengali-date.ts` | The midnight rule stays, the Sun changes. Question 2 | 2 |
@@ -331,7 +330,8 @@ From https://github.com/khagola-sky/khagola-sky.github.io at commit `1e3d87f` (2
 | `src/ui/verses.ts` | Verses of the Surya Siddhanta |
 | `src/data/stars.ts` | Faint stars only, without names or distances. Made again from ESA |
 | `src/assets/palm-night.webp`, `scripts/palm-night.py` | The palm-leaf look |
-| `src/assets/khagola-wordmark.woff2`, `bangla-word.woff2`, `tiro-devanagari-names.woff2`, and the Mukta and Tiro typefaces | Khagola's name and typefaces. Here Inter and Hind Siliguri |
+| `src/assets/khagola-wordmark.woff2`, `bangla-word.woff2`, `tiro-devanagari-names.woff2`, and the Mukta and Tiro typefaces | Khagola's name and typefaces. Here Inter |
+| `src/text/bn.ts`, `page.ts`, `words-bn.ts`, `tests/text/words.test.ts` | Bengali, which waits until the owner brings it back |
 | `public/favicon.svg` | Khagola's icon |
 | `tests/engine/`, `tests/panjika/compare.ts`, `tests/grahan/compare.ts` | Test the Surya Siddhanta engine |
 | `tests/fixtures/gupta-press.ts`, `machinnamasta.ts`, `october-2026.ts`, `uttaradi-math.ts` | Times by the Surya Siddhanta, which ours should not match |

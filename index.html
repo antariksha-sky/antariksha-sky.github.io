@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#07090d" />
+    <meta name="description" content="See the sky above you now: the Sun, the Moon, the planets, the named stars and the constellations, in their true places." />
+    <title>Antariksha: the sky above you now</title>
+    <link rel="canonical" href="https://antariksha-sky.github.io/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Antariksha" />
+    <meta property="og:url" content="https://antariksha-sky.github.io/" />
+    <meta property="og:title" content="Antariksha: the sky above you now" />
+    <meta property="og:description" content="The Sun, the Moon, the planets, the named stars and the constellations, in their true places." />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body>
+    <main id="app">
+      <h1 class="visually-hidden">Antariksha: the sky above you now</h1>
+
+      <section id="sky" aria-label="The sky">
+        <canvas id="view" tabindex="0" role="img" aria-label="Sky view. Drag, or use the arrow keys, to look around. Tap something to learn what it is. Pinch, scroll, or press plus and minus to zoom."></canvas>
+        <div id="labels" aria-hidden="true"></div>
+        <p id="loading">Opening the sky. If nothing appears, this browser may be too old: try updating it.</p>
+        <noscript><p id="no-script">Antariksha needs JavaScript to work out the sky.</p></noscript>
+        <div id="fallback" hidden>
+          <p>This browser cannot draw the sky, because WebGL is not available. Here is where everything is.</p>
+          <div id="fallback-list" class="list"></div>
+        </div>
+      </section>
+
+      <header id="top">
+        <button id="place-button" type="button" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c-4-4.6-6.5-8-6.5-11.2a6.5 6.5 0 0 1 13 0c0 3.2-2.5 6.6-6.5 11.2z" /><circle cx="12" cy="9.8" r="2.3" /></svg>
+          <span><strong id="place-name">Kanchrapara</strong> <span id="place-use">Your location is not in use</span></span>
+          <span class="visually-hidden">Change place</span>
+        </button>
+        <button id="search-button" class="icon" type="button" aria-haspopup="dialog" aria-label="Search the sky"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6" /><path d="M15 15l5 5" /></svg></button>
+        <button id="more-button" class="icon" type="button" aria-haspopup="dialog" aria-label="Red night mode, sources and privacy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7.5h14M5 12h14M5 16.5h14" /></svg></button>
+      </header>
+      <div id="permission-note" role="status" hidden><p id="permission-text"></p><button id="permission-close" type="button">OK</button></div>
+
+      <section id="panel" aria-label="Time">
+        <div id="day-note" role="status" hidden><p id="day-text"></p><button id="see-tonight" type="button">See tonight</button></div>
+        <div id="time">
+          <p id="clock-line"><strong id="clock">&nbsp;</strong> <span id="zone"></span></p>
+          <button id="now" type="button" aria-pressed="true">Now</button>
+          <div id="date-row">
+            <button id="day-back" class="icon" type="button" aria-label="The day before"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6" /></svg></button>
+            <button id="date-button" type="button" aria-haspopup="dialog"><span id="date">&nbsp;</span><span class="visually-hidden">Pick a date</span></button>
+            <button id="day-forward" class="icon" type="button" aria-label="The day after"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6l6 6-6 6" /></svg></button>
+          </div>
+          <input id="slider" type="range" min="0" max="1439" step="1" value="0" autocomplete="off" aria-label="Time of day" />
+        </div>
+      </section>
+
+      <article id="card" aria-labelledby="card-title" hidden>
+        <header id="card-head">
+          <span class="handle" aria-hidden="true"></span>
+          <div><h2 id="card-title"></h2><p id="card-kind"></p></div>
+          <button id="card-close" class="icon" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" /></svg></button>
+        </header>
+        <div id="card-body">
+          <div id="card-lines"></div>
+          <button id="card-face" type="button" hidden>Show it in the sky</button>
+          <dl id="card-facts"></dl>
+          <details id="card-more"><summary>Exact numbers</summary><dl id="card-exact"></dl></details>
+        </div>
+      </article>
+    </main>
+
+    <dialog id="place-dialog" aria-labelledby="place-title">
+      <div class="sheet">
+        <header><h2 id="place-title">Choose your place</h2><button class="close icon" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" /></svg></button></header>
+        <p id="place-now"></p>
+        <p id="place-status" class="quiet" role="status"></p>
+        <p id="place-permission" class="quiet" hidden></p>
+        <p id="place-problem" class="problem" role="alert" hidden></p>
+        <div id="place-actions">
+          <button id="use-location" class="main" type="button">Use my location</button>
+          <button id="refresh-location" type="button" hidden>Refresh location</button>
+          <button id="forget-location" type="button" hidden>Forget location</button>
+        </div>
+        <div id="consent" hidden>
+          <h3>Before your browser asks</h3>
+          <ul>
+            <li><b>What is read:</b> your latitude and longitude, once. They are rounded to 2 decimals, about 1 km, straight away.</li>
+            <li><b>Why:</b> to work out which part of the sky is above you.</li>
+            <li><b>Where it goes:</b> nowhere. It stays in this tab, and is gone when you close or reload it.</li>
+          </ul>
+          <p>Choose ‘Allow this time’ if your browser offers it.</p>
+          <div class="row"><button id="consent-continue" class="main" type="button">Continue</button><button id="consent-cancel" type="button">Cancel</button></div>
+        </div>
+        <label class="field">Or find a town<input id="town" type="text" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Type its name" /></label>
+        <div id="towns" class="list" aria-live="polite"></div>
+        <div id="cities" role="group" aria-label="Towns and cities"></div>
+        <details id="typed">
+          <summary>Not listed? Type latitude and longitude</summary>
+          <form id="manual" novalidate>
+            <label class="field">Latitude, north is positive<input id="latitude" inputmode="text" autocomplete="off" placeholder="22.96" /></label>
+            <label class="field">Longitude, east is positive<input id="longitude" inputmode="text" autocomplete="off" placeholder="88.43" /></label>
+            <p id="manual-problem" class="problem" role="alert" hidden></p>
+            <button type="submit">Use these coordinates</button>
+          </form>
+        </details>
+      </div>
+    </dialog>
+
+    <dialog id="search-dialog" aria-labelledby="search-title">
+      <div class="sheet">
+        <header><h2 id="search-title">Search the sky</h2><button class="close icon" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" /></svg></button></header>
+        <label class="field"><span class="visually-hidden">Planet, star or constellation</span><input id="search" type="text" autocomplete="off" spellcheck="false" placeholder="Planet, star or constellation" /></label>
+        <div id="results" class="list" aria-live="polite"></div>
+      </div>
+    </dialog>
+
+    <dialog id="date-dialog" aria-labelledby="date-title">
+      <div class="sheet">
+        <header><h2 id="date-title">Pick a date</h2><button class="close icon" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" /></svg></button></header>
+        <form id="date-form" novalidate>
+          <div class="date">
+            <label class="field">Day<input id="date-day" inputmode="numeric" maxlength="2" autocomplete="off" /></label>
+            <label class="field">Month<select id="date-month" autocomplete="off"><option value="1">January</option><option value="2">February</option><option value="3">March</option><option value="4">April</option><option value="5">May</option><option value="6">June</option><option value="7">July</option><option value="8">August</option><option value="9">September</option><option value="10">October</option><option value="11">November</option><option value="12">December</option></select></label>
+            <label class="field">Year<input id="date-year" inputmode="numeric" maxlength="4" autocomplete="off" /></label>
+          </div>
+          <p id="date-problem" class="problem" role="alert" hidden></p>
+          <button class="main" type="submit">Show this day</button>
+        </form>
+      </div>
+    </dialog>
+
+    <dialog id="more-dialog" class="reading" aria-labelledby="more-title">
+      <div class="sheet">
+        <header><h2 id="more-title">Antariksha</h2><button class="close icon" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" /></svg></button></header>
+        <button id="red" type="button" aria-pressed="false"><span><b>Red night mode</b> <small>Turns the whole screen dim red, so that your eyes stay used to the dark.</small></span><span class="switch" aria-hidden="true"></span></button>
+        <h3>What you see</h3>
+        <p>The sky above the place you choose, at the time you choose. It opens on Kanchrapara, now. It stays dark by day too, so that you can see what is up there.</p>
+        <p>The Sun, the Moon and the planets are drawn larger than life until you zoom in, so that you can find them. Planets and stars that need binoculars are drawn too.</p>
+        <p>Things close to the horizon are drawn a little higher than they are, because the air bends their light and lifts them by up to about half a degree.</p>
+        <p>Dates run from 1900 to 2100, the years in which we have checked the positions.</p>
+        <h3>Your privacy</h3>
+        <p>This site has no analytics, trackers, accounts or ads, and asks no other site for anything. Your location is read only when you ask, once for each tap. It is rounded to about 1 km, stays in this tab, and is dropped when you leave or reload the page.</p>
+        <p>GitHub hosts the site, so GitHub can see visitors’ IP addresses.</p>
+        <h3>Where it comes from</h3>
+        <ul id="credits">
+          <li><b>Sun, Moon and planets:</b> worked out on your device with <a href="https://github.com/cosinekitty/astronomy">Astronomy Engine</a> by Don Cross (MIT licence), and tested against JPL’s DE440.</li>
+          <li><b>Stars:</b> Credit: ESA. From <a href="https://www.cosmos.esa.int/web/hipparcos/catalogues">The Hipparcos and Tycho Catalogues</a> (ESA, 1997, ESA SP-1200), <a href="https://creativecommons.org/licenses/by-nc/3.0/igo/">CC BY-NC 3.0 IGO</a>. We took the stars to magnitude 6.5, rounded their numbers, and move them to the date shown.</li>
+          <li><b>Star names:</b> the <a href="https://exopla.net/star-names/modern-iau-star-names/">IAU Catalog of Star Names</a>.</li>
+          <li><b>Constellation lines:</b> IAU and Sky &amp; Telescope, from the <a href="https://iauarchive.eso.org/public/themes/constellations/">IAU’s constellation charts</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. We drew the lines again from star to star. The IAU fixes the borders of constellations, not their lines, so other books join the stars in other ways.</li>
+          <li><b>Milky Way:</b> <a href="https://www.eso.org/public/images/eso0932a/">ESO/S. Brunier</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. We took out its stars, blurred it and lowered its light.</li>
+          <li><b>Towns:</b> <a href="https://www.geonames.org/">GeoNames</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. We chose the larger towns and rounded their places.</li>
+          <li><b>Typeface:</b> <a href="https://github.com/rsms/inter">Inter</a> by The Inter Project Authors, SIL Open Font License 1.1.</li>
+        </ul>
+        <p><a href="/licences.txt">Full licences</a></p>
+      </div>
+    </dialog>
+  </body>
+</html>

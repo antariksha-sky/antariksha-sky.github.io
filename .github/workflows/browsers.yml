@@ -1,0 +1,38 @@
+name: Test in Safari's and Firefox's engines
+
+# Runs on work branches, before anything is merged and published.
+on:
+  push:
+    branches: ['claude/**']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: browsers-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { project: iphone, engine: webkit }
+          - { project: firefox, engine: firefox }
+    env:
+      ALL_ENGINES: '1'
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps ${{ matrix.engine }}
+      # Firefox draws in 3D only with a screen, here a virtual one, and Mesa's software drawing.
+      - run: sudo apt-get install -y libegl-mesa0 libgl1-mesa-dri libglx-mesa0
+        if: matrix.engine == 'firefox'
+      - run: xvfb-run -a npx playwright test --trace off --max-failures=6 --project=${{ matrix.project }}

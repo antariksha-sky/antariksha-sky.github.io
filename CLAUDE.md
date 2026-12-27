@@ -4,7 +4,7 @@ Read this first, then `docs/PLAN.md` for status and open questions, and `docs/SO
 
 ## What it is
 
-A free static website that opens on the real sky above the visitor now, by modern astronomy, in a clean, modern look. Name: Antariksha, অন্তরীক্ষ in Bengali. Address: https://antariksha-sky.github.io/.
+A free static website that opens on the real sky above the visitor now, by modern astronomy, in a clean, modern look. Name: Antariksha (অন্তরীক্ষ). Address: https://antariksha-sky.github.io/.
 
 `docs/PLAN.md` is the living plan. Nothing beyond the step in progress is built or scaffolded.
 
@@ -20,7 +20,7 @@ A free static website that opens on the real sky above the visitor now, by moder
 ## Copying from Khagola
 
 - Source: https://github.com/khagola-sky/khagola-sky.github.io, public, same owner. Clone it outside this repo. Never push to it.
-- Its CLAUDE.md, docs/PLAN.md and tests hold lessons already paid for on phones, privacy, loading and Bengali. Read the parts that matter before building the same thing. On look, astronomy and content, follow this file instead.
+- Its CLAUDE.md, docs/PLAN.md and tests hold lessons already paid for on phones, privacy and loading. Read the parts that matter before building the same thing. On look, astronomy and content, follow this file instead.
 - Copy what `docs/PLAN.md` lists, with its tests. Leave out what it says to leave out. Record the commit it came from in `docs/SOURCES.md`.
 - After the copy neither site depends on, links to or mentions the other.
 
@@ -35,7 +35,7 @@ A free static website that opens on the real sky above the visitor now, by moder
 
 - The sky fills the screen and stays dark at every hour. What it says by day is in `docs/PLAN.md`, "Settled".
 - Near-black and soft white, with one calm blue that only marks what can be tapped or is selected. Reading pages follow the device's light or dark setting. No frames, textures or glow.
-- Inter, with Hind Siliguri for Bengali. No text under 12 px, most of it 15 px or more.
+- Inter. No text under 12 px, most of it 15 px or more.
 - Four places in one bar at the bottom: Sky, Today, Events, Space. One card at a time, from the bottom, closed by a swipe or a tap on the sky.
 - Plain words first ("Low in the east"). Exact numbers are one tap further in.
 - Red night mode turns the whole screen dim red.
@@ -108,7 +108,7 @@ A permission belongs to the whole address, so host nothing unrelated at antariks
 
 ## Language
 
-All text goes through one function, and a test fails on a missing Bengali line. Write Bengali as people in West Bengal speak, not word for word. Bengali and English are equal from the first version.
+English only. Bengali is out until the owner explicitly brings it back (owner, 2026-12-27): no Bengali words, page or font, and no work on them. All text still goes through one function, `t` in `src/ui/text.ts`, so that it can come back without a rewrite.
 
 ## Definition of done
 

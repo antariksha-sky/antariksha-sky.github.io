@@ -2,7 +2,7 @@
 
 **Status: not built yet.** https://antariksha-sky.github.io/ shows a placeholder.
 
-Antariksha (অন্তরীক্ষ, "space") will be a free website that opens on the real sky above you now, worked out by modern astronomy. It is made for phones first and laptops equally, in English and Bengali.
+Antariksha (অন্তরীক্ষ, "space") will be a free website that opens on the real sky above you now, worked out by modern astronomy. It is made for phones first and laptops equally.
 
 It will have four places:
 
