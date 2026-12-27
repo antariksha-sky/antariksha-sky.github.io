@@ -2,7 +2,7 @@
 
 Last updated 2026-12-27.
 
-Nothing goes into the site until its own terms have been read and clearly allow our use. This is a careful reading of published terms, not a lawyer's opinion.
+Nothing goes into the site until its own terms have been read and clearly allow our use. A source that needs the owner to write to anyone, to ask permission or report back, is not used (owner, 2026-12-27). This is a careful reading of published terms, not a lawyer's opinion.
 
 **How these were read.** All pages below were opened again on 2026-12-27, through a tool that fetches a page and reports its text. For some it served a stored copy; where the tool gave that copy's date and it was older, the date is noted. Before a source's data is committed, its terms are read once more and this file is updated.
 
@@ -37,7 +37,7 @@ The plan names NASA. [NASA's page](https://science.nasa.gov/meteor-showers/) lis
 - The [International Meteor Organization's 2027 calendar](https://imo.net/files/meteor-shower/cal2027.pdf) has what is needed, but carries "© International Meteor Organization, 2026" and no licence.
 - No terms were found for the IAU Meteor Data Center's list. A [paper about it](https://www.aanda.org/articles/aa/full_html/2023/03/aa44964-22/aa44964-22.html) is CC BY, but does not print the list.
 
-Until a source with clear terms is found, no shower dates go in. The question and its default are in [PLAN.md](PLAN.md#open-questions).
+None of these is used, since each would need asking. Until a source with clear terms is found, no shower dates go in. The question and its default are in [PLAN.md](PLAN.md#open-questions).
 
 ## Compared with, never copied
 

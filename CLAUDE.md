@@ -54,6 +54,7 @@ A free static website that opens on the real sky above the visitor now, by moder
 ## Data and copyright
 
 - Nothing goes in until its own terms have been read and clearly allow our use. Record source, link, terms, date read and required credit in `docs/SOURCES.md`. One page on the site carries all credits.
+- Never use a source that needs the owner to write to anyone, to ask permission or report back (owner, 2026-12-27). Use another, or leave the thing out.
 - The site stays free, with no ads and nothing for sale. The star list's terms (CC BY-NC) require it.
 - This repo is public. The Rashtriya Panchang's text and tables must never be committed to it, not even as test data. That includes the difference for each single time, since our time plus the difference gives the printed one. Compare privately, and commit only our own totals, such as the largest difference. How is in `docs/PLAN.md`, "Settled".
 
