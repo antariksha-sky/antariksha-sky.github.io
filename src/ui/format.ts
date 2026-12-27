@@ -83,10 +83,9 @@ export function clock(instant: number): string {
 }
 export const fullDate = (instant: number) => formats().full.format(instant);
 
-/** A time, with its date when that differs from the date of `beside`. */
+/** A time, with its date when that differs from the date of `beside`. It is the minute a clock would show then. */
 export function clockNear(instant: number, beside: number): string {
-  const at = Math.round(instant / 60_000) * 60_000;
-  return dateOf(at) === dateOf(beside) ? clock(at) : `${clock(at)}, ${formats().day.format(at)}`;
+  return dateOf(instant) === dateOf(beside) ? clock(instant) : `${clock(instant)}, ${formats().day.format(instant)}`;
 }
 
 export function zoneName(instant: number): string {

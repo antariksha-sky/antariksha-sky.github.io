@@ -10,7 +10,7 @@ Nothing goes into the site until its own terms have been read and clearly allow 
 
 ## In use, or planned
 
-Nothing is in the site yet. "Step" says when it first goes in.
+Those of step 1 are in the site. "Step" says when each first goes in.
 
 | What | Source | Terms as read | Credit it needs | Step |
 |---|---|---|---|---|
@@ -53,9 +53,16 @@ None of these is used, since each would need asking. Until a source with clear t
 | JPL's DE440 and DE421, as packed in the Python packages `naif-de440` and `skyfield-data` | Both packages are MIT. JPL's own site could not be reached from here, so the files were not compared with JPL's. DE421 gives all 14 figures that the owner supplied | Reference positions. Only our own computed results are committed |
 | [Skyfield](https://github.com/brandon-rhodes/python-skyfield) 1.55 | MIT | Reads those files |
 
+## What went in, in step 1
+
+- **Stars.** Asked of ESA's archive on 2026-12-27, for every star of the Hipparcos catalogue to magnitude 8.0. `scripts/stars.py` keeps the 8,874 to magnitude 6.5, less three that the catalogue gives no place (HIP 31067, 78727 and 115125, the brightest of magnitude 4.16). A fourth, HIP 55203, has a name: its place is taken from the IAU's list below. What we changed: numbers rounded for packing (places to 0.1 arcsecond), and each star moved by its own motion to the date shown.
+- **Star names.** The page of the IAU's catalogue as it stood on 2026-12-27. 536 of its names belong to stars in our list. Only the names are taken, and the one place above, which falls under the page's CC BY. Pulcherrima is left out, because it shares its catalogue number with Izar.
+- **Milky Way.** The picture made for Khagola from ESO's panorama: stars taken out, blurred, turned to the sky's axes, and dimmed.
+- **Towns.** 7,634 towns, as made for Khagola from GeoNames, without their Bengali names.
+
 ## Copied from Khagola
 
-Nothing yet. The copy in step 1 is planned from commit `1e3d87f` of 2026-12-27. If a later one is used, it is recorded here. Same owner, so no permission is needed. Third-party data inside it keeps the terms above.
+Copied in step 1 from commit `1e3d87f` of 2026-12-27. Which files, and what changed in them, is in [PLAN.md](PLAN.md#what-is-copied-from-khagola). Same owner, so no permission is needed. Third-party data inside it keeps the terms above.
 
 ## Left out
 

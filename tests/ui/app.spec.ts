@@ -144,7 +144,7 @@ test('tells what is hard to see, and leaves out what was not measured well', asy
   await find(page, 'Sirius');
   await expect(fact(page, 'Distance')).toHaveText('About 8.6 light years');
   await find(page, 'Betelgeuse');
-  await expect(fact(page, 'Distance')).toHaveText('Not measured well enough to say');
+  await expect(fact(page, 'Distance')).toHaveText('Not well measured');
   await find(page, 'Orion');
   await expect(page.locator('#card-kind')).toHaveText('Constellation');
   await find(page, 'Sun');
@@ -167,6 +167,7 @@ test('opens a card with a tap on the Moon, and closes it with a tap on the sky, 
     // Its name stands just above or below it, within a finger's reach.
     await page.mouse.click(x, y);
     await expect(page.locator('#card-title')).toHaveText('Moon');
+    await expect(fact(page, 'Rose')).toHaveText(/^8:42\spm$/);
     await expect(fact(page, 'Lit')).toHaveText('82%, and shrinking');
     await settle(page);
   };

@@ -52,7 +52,7 @@ export const GROUND_FRAGMENT = /* glsl */ `${PAINT}${NOISE}
 void main() {
   float down = -normalize(vDirection).y;
   float edge = 1.0 - smoothstep(0.0, fwidth(down) * 1.5, down);
-  gl_FragColor = paint(mix(vec3(0.010, 0.012, 0.016), vec3(0.20, 0.23, 0.29), edge), 0.80);
+  gl_FragColor = paint(mix(vec3(0.010, 0.012, 0.016), vec3(0.20, 0.23, 0.29), edge), 0.74);
 }`;
 
 /** The place on the map is worked out at the corners only, since this covers the whole screen. */

@@ -110,7 +110,7 @@ function starCard(star: Extract<Target, { kind: 'star' }>['star'], sky: Sky): Ca
     facts: [
       ...times(star, sky.place, sky.instant),
       ...(far === undefined
-        ? [[t('Distance'), t('Not measured well enough to say')] as const]
+        ? [[t('Distance'), t('Not well measured')] as const]
         : [[t('Distance'), t('About {0} light years', far)] as const, [t('Its light left'), t('About {0} years ago', far)] as const]),
     ],
     exact: [
