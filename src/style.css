@@ -30,9 +30,10 @@
     color-scheme: light;
   }
 }
-/* Everything in dim red, so that eyes stay used to the dark. */
+/* Everything in dim red, so that eyes stay used to the dark. The bars for scrolling are red too. */
 :root.red, .red .reading {
   --ground: #050000; --raised: #160301; --pressed: #2c0602; --line: #3d0a04; --ink: #b8301a; --soft: #8f2413; --blue: #d23a20; --on-blue: #100000; --warn: #d23a20;
+  scrollbar-color: var(--line) var(--ground);
   color-scheme: dark;
 }
 

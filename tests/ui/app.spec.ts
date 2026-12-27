@@ -164,7 +164,8 @@ test('opens a card with a tap on the Moon, and closes it with a tap on the sky, 
   // The first look faces the Moon.
   const tapMoon = async () => {
     const { x, y } = await middleOf(page.locator('.label.body', { hasText: 'Moon' }));
-    await page.mouse.click(x, y - 24);
+    // Its name stands just above or below it, within a finger's reach.
+    await page.mouse.click(x, y);
     await expect(page.locator('#card-title')).toHaveText('Moon');
     await expect(fact(page, 'Lit')).toHaveText('82%, and shrinking');
     await settle(page);
@@ -205,7 +206,7 @@ test('draws a star where it is said to be, near the horizon and centuries of mot
   }
 });
 
-test('turns with a drag and the arrow keys, and zooms with the wheel', async ({ page }) => {
+test('turns with a drag and the arrow keys, and zooms with the wheel', async ({ page }, { project }) => {
   await open(page, NIGHT);
   await settle(page);
   const moon = page.locator('.label.body', { hasText: 'Moon' });
@@ -222,7 +223,9 @@ test('turns with a drag and the arrow keys, and zooms with the wheel', async ({ 
   const apart = async () => Math.abs((await middleOf(moon)).y - (await middleOf(page.locator('.label.body', { hasText: 'Mars' }))).y);
   const near = await apart();
   await page.mouse.move(before.x, before.y);
-  await page.mouse.wheel(0, -100);
+  // The test browser for the iPhone has no wheel.
+  if (project.use.browserName === 'webkit') await page.locator('#view').press('+');
+  else await page.mouse.wheel(0, -100);
   await settle(page);
   expect(await apart()).toBeGreaterThan(near);
 });

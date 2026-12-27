@@ -190,12 +190,13 @@ test('rule 8: a refusal is explained, and a city or typed coordinates work', asy
   await expect(page.locator('#place-button')).toContainText(/Typed coordinates\s*Your location is not in use/);
 });
 
+// Safari's engine reports a word in the viewport tag that only Chrome and Firefox know, and ignores it.
 test('rule 9: asks no other site for anything, and breaks none of its own policy', async ({ page }) => {
   const hosts = new Set<string>();
   const problems: string[] = [];
   page.on('request', (r) => hosts.add(new URL(r.url()).origin));
   page.on('pageerror', (e) => problems.push(e.message));
-  page.on('console', (m) => { if (m.type() === 'error') problems.push(m.text()); });
+  page.on('console', (m) => { if (m.type() === 'error' && !m.text().includes('"interactive-widget"')) problems.push(m.text()); });
   await page.goto('/');
   await page.locator('#search-button').click();
   await page.locator('#search').fill('sirius');
