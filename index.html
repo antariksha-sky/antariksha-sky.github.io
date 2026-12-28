@@ -39,8 +39,8 @@
           <span><strong id="place-name">Kanchrapara</strong> <span id="place-use">Your location is not in use</span></span>
           <span class="visually-hidden">Change place</span>
         </button>
-        <button id="search-button" class="icon" type="button" aria-haspopup="dialog" aria-label="Search the sky"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6" /><path d="M15 15l5 5" /></svg></button>
-        <button id="more-button" class="icon" type="button" aria-haspopup="dialog" aria-label="Red night mode, sources and privacy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7.5h14M5 12h14M5 16.5h14" /></svg></button>
+        <button id="more-button" class="icon" type="button" aria-haspopup="dialog" aria-label="Menu: red night mode, daylight, sources and privacy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7.5h14M5 12h14M5 16.5h14" /></svg></button>
+        <button id="search-button" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6" /><path d="M15 15l5 5" /></svg><span>Search stars and planets</span></button>
       </header>
       <div id="permission-note" role="status" hidden><p id="permission-text"></p><button id="permission-close" type="button">OK</button></div>
 
@@ -72,6 +72,21 @@
         </div>
       </article>
     </main>
+
+    <dialog id="intro" aria-labelledby="intro-title">
+      <div class="sheet">
+        <h2 id="intro-title">The real sky, right now</h2>
+        <p>Antariksha is an old Sanskrit word for the sky. This one is worked out for the place and time you choose: the Sun, the Moon, the planets and 8,871 stars, each where it truly stands.</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16M12 4l-2.5 2.5M12 4l2.5 2.5M12 20l-2.5-2.5M12 20l2.5-2.5M4 12l2.5-2.5M4 12l2.5 2.5M20 12l-2.5-2.5M20 12l-2.5 2.5" /></svg><span><b>Look around</b> Drag the sky. Pinch or scroll to zoom.</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6" /><path d="M15 15l5 5" /></svg><span><b>Find anything</b> Tap it, or search for its name.</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" /><path d="M12 7.5V12l3 2" /></svg><span><b>Move through time</b> Slide to any hour, or pick a date. By day the stars fade, as they do outside.</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c-4-4.6-6.5-8-6.5-11.2a6.5 6.5 0 0 1 13 0c0 3.2-2.5 6.6-6.5 11.2z" /><circle cx="12" cy="9.8" r="2.3" /></svg><span><b>Set your place</b> It starts above Kanchrapara. Your location is not used unless you ask.</span></li>
+        </ul>
+        <button id="intro-close" class="main" type="button">See the sky</button>
+        <p class="quiet">Milky Way: <a href="https://www.eso.org/public/images/eso0932a/">ESO/S. Brunier</a>, retouched. Moon: <a href="https://svs.gsfc.nasa.gov/4720">NASA</a>.</p>
+      </div>
+    </dialog>
 
     <dialog id="place-dialog" aria-labelledby="place-title">
       <div class="sheet">
@@ -137,13 +152,17 @@
       <div class="sheet">
         <header><h2 id="more-title">Antariksha</h2><button class="close icon" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" /></svg></button></header>
         <button id="red" type="button" aria-pressed="false"><span><b>Red night mode</b> <small>Turns the whole screen dim red, so that your eyes stay used to the dark.</small></span><span class="switch" aria-hidden="true"></span></button>
+        <button id="daylight" type="button" aria-pressed="true"><span><b>Daylight</b> <small>The sky brightens with the Sun, as it does outside. Switch this off to see the stars that are up by day.</small></span><span class="switch" aria-hidden="true"></span></button>
+        <button id="intro-again" type="button">Show the introduction again</button>
         <h3>What you see</h3>
-        <p>The sky above the place you choose, at the time you choose. It opens on Kanchrapara, now. It stays dark by day too, so that you can see what is up there.</p>
-        <p>The Sun, the Moon and the planets are drawn larger than life until you zoom in, so that you can find them. Planets and stars that need binoculars are drawn too.</p>
+        <p>The sky above the place you choose, at the time you choose. It opens on Kanchrapara, now.</p>
+        <p>The colours of the sky are worked out from where the Sun is, for very clear air. There are no clouds, haze or town lights in it, so a real night will show fewer stars. Zoom in for stars and planets that need binoculars.</p>
+        <p>The Sun and the Moon are drawn larger than life until you zoom in, so that you can find them. The Moon shows its real face and phase. The land and trees are only a drawing, the same everywhere.</p>
         <p>Things close to the horizon are drawn a little higher than they are, because the air bends their light and lifts them by up to about half a degree.</p>
         <p>Dates run from 1900 to 2100, the years in which we have checked the positions.</p>
         <h3>Your privacy</h3>
         <p>This site has no analytics, trackers, accounts or ads, and asks no other site for anything. Your location is read only when you ask, once for each tap. It is rounded to about 1 km, stays in this tab, and is dropped when you leave or reload the page.</p>
+        <p>The one thing your browser keeps for this site is that you have seen the introduction.</p>
         <p>GitHub hosts the site, so GitHub can see visitors’ IP addresses.</p>
         <h3>Where it comes from</h3>
         <ul id="credits">
@@ -151,7 +170,8 @@
           <li><b>Stars:</b> Credit: ESA. From <a href="https://www.cosmos.esa.int/web/hipparcos/catalogues">The Hipparcos and Tycho Catalogues</a> (ESA, 1997, ESA SP-1200), <a href="https://creativecommons.org/licenses/by-nc/3.0/igo/">CC BY-NC 3.0 IGO</a>. We took the stars to magnitude 6.5, rounded their numbers, and move them to the date shown.</li>
           <li><b>Star names:</b> the <a href="https://exopla.net/star-names/modern-iau-star-names/">IAU Catalog of Star Names</a>.</li>
           <li><b>Constellation lines:</b> IAU and Sky &amp; Telescope magazine (Roger Sinnott &amp; Rick Fienberg), from the <a href="https://iauarchive.eso.org/public/themes/constellations/">IAU’s constellation charts</a>, as kept on <a href="https://commons.wikimedia.org/wiki/File:Andromeda_IAU.svg">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>; Crater, Cygnus and Mensa <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. We drew the lines again from star to star. The IAU fixes the borders of constellations, not their lines, so other books join the stars in other ways.</li>
-          <li><b>Milky Way:</b> <a href="https://www.eso.org/public/images/eso0932a/">ESO/S. Brunier</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. We took out its stars, blurred it and lowered its light.</li>
+          <li><b>Milky Way:</b> <a href="https://www.eso.org/public/images/eso0932a/">ESO/S. Brunier</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. We took out its stars and two planets, turned it to fit the star list, made it smaller, blurred it a little and changed its contrast.</li>
+          <li><b>The Moon’s face:</b> NASA’s Scientific Visualization Studio, <a href="https://svs.gsfc.nasa.gov/4720">CGI Moon Kit</a>, from Lunar Reconnaissance Orbiter data. We cut out the side that faces the Earth and made it smaller.</li>
           <li><b>Towns:</b> <a href="https://www.geonames.org/">GeoNames</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. We chose the larger towns and rounded their places.</li>
           <li><b>Typeface:</b> <a href="https://github.com/rsms/inter">Inter</a> by The Inter Project Authors, SIL Open Font License 1.1.</li>
         </ul>

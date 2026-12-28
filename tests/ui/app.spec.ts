@@ -73,10 +73,69 @@ test('says when it is daytime, and goes to tonight', async ({ page }) => {
   await expect(page.locator('#day-text')).toHaveText('It is daytime. The stars are there, but you can’t see them now.');
   await page.locator('#see-tonight').click();
   await expect(page.locator('#day-note')).toBeHidden();
-  await expect(page.locator('#clock')).toHaveText(/^5:5\d\spm$/);
+  await expect(page.locator('#clock')).toHaveText(/^6:1\d\spm$/);
   await expect(page.locator('#now')).toHaveAttribute('aria-pressed', 'false');
   await page.locator('#now').click();
   await expect(page.locator('#clock')).toHaveText('12:00 pm');
+});
+
+test('has a sky as light as the hour, and dark by day when asked', async ({ page }) => {
+  test.slow();
+  const { width, height } = page.viewportSize() ?? { width: 0, height: 0 };
+  // The typical colour of a strip of sky, away from names and stars.
+  const strip = async () => {
+    await settle(page);
+    const colors = await pixels(page, { x: Math.round(width * 0.1), y: Math.round(height * 0.32), width: Math.round(width * 0.2), height: 20 });
+    return [0, 1, 2].map((channel) => colors.filter((_, i) => i % 4 === channel).sort((a, b) => a - b)[Math.floor(colors.length / 8)] ?? NaN) as [number, number, number];
+  };
+  await open(page, '2026-12-27T12:00:00');
+  const [red, , blue] = await strip();
+  expect(blue).toBeGreaterThan(120);
+  expect(blue).toBeGreaterThan(red + 20);
+  // No planet can be seen, but one that is looked for is still marked.
+  await expect(page.locator('.label.body:visible').filter({ hasNotText: 'Sun' })).toHaveCount(0);
+  await find(page, 'Venus');
+  await expect(page.locator('#card-lines')).toContainText('The sky is too bright to see it well now.');
+  await expect(page.locator('.marker')).toBeVisible();
+  await page.locator('#card-close').click();
+  await page.locator('#more-button').click();
+  await page.locator('#daylight').click();
+  await page.locator('#more-dialog .close').click();
+  // The Milky Way stands there then.
+  expect(Math.max(...await strip())).toBeLessThan(blue * 0.75);
+  await expect(page.locator('.label.star:visible').first()).toBeVisible();
+  await page.locator('#more-button').click();
+  await page.locator('#daylight').click();
+  await page.locator('#more-dialog .close').click();
+  await page.locator('#slider').fill(String(17 * 60 + 5));
+  const dusk = Math.max(...await strip());
+  expect(dusk).toBeLessThan(blue);
+  await page.locator('#slider').fill(String(23 * 60));
+  const night = Math.max(...await strip());
+  expect(night).toBeLessThan(45);
+  expect(dusk).toBeGreaterThan(night + 15);
+});
+
+test.describe('on a first visit', () => {
+  test.use({ storageState: { cookies: [], origins: [] } });
+  test('introduces itself once, and again when asked', async ({ page }) => {
+    await undrawn(page);
+    await open(page, NIGHT);
+    const intro = page.locator('#intro');
+    await expect(intro).toBeVisible();
+    await expect(page.locator('#intro-close')).toBeInViewport({ ratio: 1 });
+    await page.locator('#intro-close').click();
+    await expect(intro).toBeHidden();
+    await page.reload();
+    await expect(page.locator('#date')).toContainText('20');
+    await expect(intro).toBeHidden();
+    await page.locator('#more-button').click();
+    await page.locator('#intro-again').click();
+    await expect(intro).toBeVisible();
+    await expect(page.locator('#more-dialog')).toBeHidden();
+    await page.keyboard.press('Escape');
+    await expect(intro).toBeHidden();
+  });
 });
 
 test('says when it is too bright for most stars, and when the Moon is up by day', async ({ page }) => {

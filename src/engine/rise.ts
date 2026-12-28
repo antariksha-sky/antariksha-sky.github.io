@@ -55,7 +55,7 @@ export const STARS_FROM = -6;
 
 /** The next moment in the evening when it is properly dark, or as dark as that night gets. Undefined where it stays light. */
 export function nextDark(place: Place, instant: number): number | undefined {
-  for (const height of [-12, STARS_FROM - 0.2]) {
+  for (const height of [-16, -12, STARS_FROM - 0.2]) {
     const found = SearchAltitude(Body.Sun, observerAt(place), -1, new Date(instant), 1.1, height);
     if (found) return found.date.getTime();
   }

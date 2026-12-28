@@ -45,7 +45,7 @@ const faults = (page: Page) => page.evaluate(() => {
     if (across > 1 && down > 1) found.push(`${a} covers ${b}`);
   };
   for (const low of ['#panel', '#card']) for (const top of ['#place-button', '#search-button', '#more-button']) apart(low, top);
-  for (const [a, b] of [['#panel', '#card'], ['#clock-line', '#date-row'], ['#clock-line', '#now'], ['#date-row', '#slider'], ['#slider', '#now'], ['#place-button', '#search-button']] as const) apart(a, b);
+  for (const [a, b] of [['#panel', '#card'], ['#clock-line', '#date-row'], ['#clock-line', '#now'], ['#date-row', '#slider'], ['#slider', '#now'], ['#place-button', '#search-button'], ['#more-button', '#search-button']] as const) apart(a, b);
   return found;
 });
 
@@ -86,6 +86,13 @@ for (const [width, height] of SIZES) {
       }
       if (dialog !== 'search') await page.locator(`#${dialog}-dialog .close`).click();
     }
+    // The introduction opens from the menu.
+    await page.locator('#search-dialog .close').click();
+    await page.locator('#more-button').click();
+    await page.locator('#intro-again').click();
+    await check('introduction');
+    await page.locator('#intro-close').click();
+    await page.locator('#search-button').click();
     await page.locator('#search').fill('moon');
     await page.locator('#results button').first().click();
     await expect(page.locator('#card')).toBeVisible();

@@ -1,8 +1,9 @@
 /** What the cards tell about the bodies and stars, as plain numbers. */
-import { Constellation, Illumination, MoonPhase } from 'astronomy-engine';
+import { Body, Illumination, MoonPhase, RotationAxis } from 'astronomy-engine';
 import type { BodyId } from './core.ts';
 import { LIBRARY } from './core.ts';
 import type { Direction, Vector } from './vector.ts';
+import { add, cross, scale, unit } from './vector.ts';
 
 export const KM_PER_AU = 149_597_870.7;
 const LIGHT_KM_S = 299_792.458;
@@ -11,12 +12,6 @@ const LIGHT_YEARS_PER_PARSEC = 3.261_563_8;
 /** How long light takes over a distance in astronomical units, in seconds. */
 export const lightSeconds = (distance: number) => (distance * KM_PER_AU) / LIGHT_KM_S;
 
-/** The IAU's constellation behind a direction on the axes of J2000, by its three letters. */
-export function constellationAt([x, y, z]: Vector): string {
-  const ra = (Math.atan2(y, x) / Math.PI * 12 + 24) % 24;
-  return Constellation(ra, (Math.atan2(z, Math.hypot(x, y)) / Math.PI) * 180).symbol;
-}
-
 /** How bright a body looks from the Earth. Smaller is brighter. */
 export const brightness = (body: BodyId, instant: number) => Illumination(LIBRARY[body], new Date(instant)).mag;
 
@@ -24,6 +19,33 @@ export const brightness = (body: BodyId, instant: number) => Illumination(LIBRAR
 export function moonLight(instant: number): { readonly lit: number; readonly growing: boolean } {
   const date = new Date(instant);
   return { lit: Illumination(LIBRARY.moon, date).phase_fraction, growing: MoonPhase(date) < 180 };
+}
+
+/**
+ * How the Moon is turned, on the axes of J2000: from its centre to the middle of the side we see (its longitude 0),
+ * to its own east, and to its north.
+ */
+export function moonAxes(instant: number): { readonly front: Vector; readonly east: Vector; readonly north: Vector } {
+  const { north: { x, y, z }, spin } = RotationAxis(Body.Moon, new Date(instant));
+  const north = unit([x, y, z]);
+  // Spin is counted along the Moon's equator from where that rises through the Earth's equator of J2000.
+  const node = unit(cross([0, 0, 1], north));
+  const angle = (spin * Math.PI) / 180;
+  const front = add(scale(node, Math.cos(angle)), scale(cross(north, node), Math.sin(angle)));
+  return { front, east: cross(north, front), north };
+}
+
+/**
+ * The faintest magnitude that an eye far from town lights can see, by the Sun's height in degrees. By day not even
+ * Venus counts. Round numbers after the usual limits: the brightest stars at the end of civil twilight (6° down),
+ * most of the figures at the end of nautical twilight (12°), and everything at the end of twilight (18°).
+ */
+export function eyeLimit(sunHeight: number): number {
+  const STEPS = [[0, -5], [-3, -3.5], [-6, 0.8], [-9, 3], [-12, 4.8], [-15, 6], [-18, 6.5]] as const;
+  const next = STEPS.findIndex(([height]) => sunHeight > height);
+  if (next === 0) return -5;
+  const [a, b] = [STEPS[next - 1], STEPS[next]];
+  return a && b ? a[1] + ((b[1] - a[1]) * (a[0] - sunHeight)) / (a[0] - b[0]) : 6.5;
 }
 
 /** A larger error than this, in percent, and the distance is not told. */

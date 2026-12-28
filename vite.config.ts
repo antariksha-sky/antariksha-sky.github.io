@@ -12,6 +12,26 @@ export default defineConfig({
   },
   plugins: [
     {
+      name: 'short-shaders',
+      apply: 'build',
+      enforce: 'pre',
+      // The build leaves text as it is, and to it the shaders are text. Their comments and indents are for us, not for the visitor.
+      transform: (code, id) => (id.endsWith('/sky/shaders.ts')
+        ? { code: code.replace(/\/\*[^]*?\*\/|(?<=^|\s)\/\/.*$/gm, '').replace(/\n\s+/g, '\n'), map: null } : undefined),
+    },
+    {
+      name: 'borders-come-later',
+      apply: 'build',
+      enforce: 'pre',
+      // The position library is one file, and a file goes whole into one part of the build. A second copy of it, of which
+      // only the constellations' borders are used, lets those come with the cards.
+      async resolveId(source, importer) {
+        if (source !== 'astronomy-engine' || !importer?.endsWith('/engine/constellation.ts')) return undefined;
+        const found = await this.resolve(source, importer, { skipSelf: true });
+        return found && `${found.id}?borders`;
+      },
+    },
+    {
       name: 'fetch-fonts-early',
       // Without this the browser finds the font of the first screen only after the styles.
       transformIndexHtml: {

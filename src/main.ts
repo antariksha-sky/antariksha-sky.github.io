@@ -6,7 +6,6 @@ import { Look } from './sky/look.ts';
 import type { Target } from './sky/scene.ts';
 import { sameTarget, SkyScene } from './sky/scene.ts';
 import type { Fact } from './ui/card.ts';
-import { describe, placeInWords } from './ui/card.ts';
 import { closeDialog, showDialog } from './ui/dialog.ts';
 import { byId } from './ui/dom.ts';
 import { clock, clockNear, dateOf, elsewhere, fullDate, onDate, showZone, startOf, zoneName } from './ui/format.ts';
@@ -15,6 +14,7 @@ import { bodyName } from './ui/names.ts';
 import { Pace, SETTLED } from './ui/pace.ts';
 import { drawPlaceButton, setUpPlaceDialog } from './ui/place-dialog.ts';
 import { t } from './ui/text.ts';
+import { placeInWords } from './ui/where.ts';
 
 const DAY = 86_400_000;
 const MINUTE = 60_000;
@@ -82,7 +82,7 @@ const text = (id: string, value: string) => {
   if (element.textContent !== value) element.textContent = value;
 };
 
-/** What the sky outside looks like by day, since here it stays dark at every hour. */
+/** Says why there are no stars, or few. */
 function drawDayNote(): void {
   const sun = whereIs('sun', sky).altitude;
   const daytime = sun > -0.8;
@@ -121,7 +121,12 @@ const whereOf = (target: Target) => placeInWords(target.kind === 'constellation'
 
 const rows = (facts: readonly Fact[]) => facts.map(([name, value]) => make('div', {}, make('dt', {}, name), make('dd', {}, value)));
 
+/** What the cards say comes right after the sky, so that the sky need not wait for it. */
+let describe: typeof import('./ui/card.ts').describe | undefined;
+const getCards = async () => { ({ describe } = await import('./ui/card.ts')); };
+
 function drawCard(target: Target): void {
+  if (!describe) return;
   cardAt = performance.now();
   const { title, kind, lines, facts, exact } = describe(target, sky, middleOf);
   text('card-title', title);
@@ -188,6 +193,10 @@ function frame(now: number): void {
 
 /** Shows the card for something in the sky, or puts the card away. */
 function choose(target: Target | undefined): void {
+  if (target && !describe) {
+    getCards().then(() => { choose(target); }, () => undefined);
+    return;
+  }
   const another = target && !sameTarget(target, chosen);
   chosen = target;
   scene?.choose(target);
@@ -227,10 +236,10 @@ function resize(): void {
 
 const wideView = () => (view.clientWidth < view.clientHeight ? 88 : view.clientHeight < 521 ? 58 : 70);
 
-/** It starts facing the Moon, or else the Sun, or else a bright planet, or else south, where most rise highest. */
+/** It starts facing the Sun, or else the Moon, or else a bright planet, or else south, where most rise highest. */
 function firstLook(): void {
-  const seen = (['moon', 'sun', 'venus', 'jupiter', 'saturn', 'mars', 'mercury'] as const).map((id) => asSeen(whereIs(id, sky)));
-  const up = seen.find(({ altitude }) => altitude > 8);
+  const seen = (['sun', 'moon', 'venus', 'jupiter', 'saturn', 'mars', 'mercury'] as const).map((id) => asSeen(whereIs(id, sky)));
+  const up = seen.find(({ altitude }, i) => altitude > (i === 0 ? 0 : 8));
   look.fov = wideView();
   look.azimuth = up?.azimuth ?? (session.state.place.latitude < 0 ? 0 : 180);
   // Keep some ground in view, so that it is clear which way is down.
@@ -346,6 +355,30 @@ byId('red').addEventListener('click', () => {
   schedule();
 });
 
+byId('daylight').addEventListener('click', () => {
+  const on = byId('daylight').getAttribute('aria-pressed') !== 'true';
+  byId('daylight').setAttribute('aria-pressed', String(on));
+  scene?.setDaylight(on);
+  schedule();
+});
+
+/** The introduction comes once. That it was seen is the only thing this site ever stores. */
+const intro = byId('intro');
+const SEEN = 'introduction-seen';
+byId('intro-close').addEventListener('click', () => { closeDialog(intro); });
+byId('intro-again').addEventListener('click', () => {
+  closeDialog(byId('more-dialog'));
+  showDialog(intro);
+});
+try {
+  if (localStorage.getItem(SEEN) === null) {
+    showDialog(intro);
+    localStorage.setItem(SEEN, 'yes');
+  }
+} catch {
+  // A browser that stores nothing could not remember it, and would show it every time.
+}
+
 for (const dialog of document.querySelectorAll<HTMLElement>('dialog')) {
   dialog.querySelector('.close')?.addEventListener('click', () => { closeDialog(dialog); });
   // A tap beside the panel closes it.
@@ -362,6 +395,9 @@ resize();
 firstLook();
 scene?.cover(...(covered = coverTo));
 byId('loading').hidden = true;
+getCards().catch(() => {
+  // Without a connection it is asked for again at the first tap.
+});
 const sized = 'ResizeObserver' in window ? new ResizeObserver(resize) : undefined;
 for (const id of ['sky', 'panel', 'card', 'top']) sized?.observe(byId(id));
 window.addEventListener('resize', resize);

@@ -1,12 +1,14 @@
 import { CONSTELLATIONS } from '../data/constellations.ts';
-import type { BodyId, Height, Place, POINTS, Sky, Where } from '../engine/index.ts';
+import { constellationAt } from '../engine/constellation.ts';
+import type { BodyId, Place, Sky, Where } from '../engine/index.ts';
 import {
-  asSeen, between, brightness, constellationAt, KM_PER_AU, lightSeconds, lightYears, moonLight, riseSet, STARS_FROM, whereIs, wordsFor,
+  asSeen, between, brightness, KM_PER_AU, lightSeconds, lightYears, moonLight, riseSet, STARS_FROM, whereIs,
 } from '../engine/index.ts';
 import type { Target } from '../sky/scene.ts';
 import { clockNear, hours, kilometres, lightTime, whereabouts } from './format.ts';
 import { bodyName } from './names.ts';
 import { t } from './text.ts';
+import { placeInWords } from './where.ts';
 
 export interface Card {
   readonly title: string;
@@ -18,20 +20,6 @@ export interface Card {
   readonly exact: readonly Fact[];
 }
 export type Fact = readonly [name: string, value: string];
-
-const POINT_NAMES: Readonly<Record<(typeof POINTS)[number], string>> = {
-  north: t('north'), 'north-east': t('north-east'), east: t('east'), 'south-east': t('south-east'),
-  south: t('south'), 'south-west': t('south-west'), west: t('west'), 'north-west': t('north-west'),
-};
-const HEIGHTS: Readonly<Record<Height, string>> = {
-  below: 'Below the horizon', low: 'Low in the {0}', middle: 'Halfway up in the {0}', high: 'High in the {0}', overhead: 'Almost overhead',
-};
-
-/** Where to look, such as "Low in the east". */
-export function placeInWords(where: Where): string {
-  const { height, point } = wordsFor(asSeen(where));
-  return t(HEIGHTS[height], POINT_NAMES[point]);
-}
 
 const constellationName = (id: string) => t(CONSTELLATIONS.find(([letters]) => letters === id)?.[1] ?? id);
 

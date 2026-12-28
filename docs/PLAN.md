@@ -28,9 +28,9 @@ It opens straight on the real sky above Kanchrapara, at this moment. Four places
 
 The sky fills the screen, and everything else stays quiet around it.
 
-- **Colour:** near-black and soft white, with one calm blue that only marks what can be tapped or is selected. Reading pages follow the phone's light or dark setting. The sky itself stays dark.
+- **Colour:** near-black and soft white, with one calm blue that only marks what can be tapped or is selected. Reading pages follow the phone's light or dark setting. The sky has its natural colours, day and night.
 - **Type:** Inter. No text under 12 px, most of it 15 px or more.
-- **No decoration:** no frames, textures or glow. Space and size do the separating.
+- **No decoration:** no frames, textures or glow around what is written. The sky itself is drawn as an eye or a camera sees it (owner, 2026-12-28, who found the first one cartoonish). Space and size do the separating.
 - **One thing at a time:** a card slides up from the bottom and goes away with a swipe or a tap on the sky.
 - **Plain words:** "Low in the east", not "altitude 17°, azimuth 82°". The exact numbers are one tap further in.
 - **Red night mode:** the whole screen turns dim red, so that eyes stay used to the dark outdoors.
@@ -49,7 +49,7 @@ The plan's drawing shows three phone screens for Kanchrapara at 10 pm on 27 Dece
 
 ### 1. What the sky shows at noon
 
-**Default, following the owner's suggestion:** the sky stays dark at every hour, with everything in its true place, and says plainly that it is daytime. The line follows the Sun's height at the visitor's place and the time shown, and stays on the Sky screen above the time for as long as it is true:
+**The sky is as light as the hour** (owner, 2026-12-28: "do daylight properly"). Until then it stayed dark at every hour. Its colours are worked out from the Sun's height at the place and time shown. Stars, planets and the Milky Way fade out at dawn and come back at dusk. The line above the time stays:
 
 | Sun | Line |
 |---|---|
@@ -57,11 +57,10 @@ The plan's drawing shows three phone screens for Kanchrapara at 10 pm on 27 Dece
 | Down by less than 6° | "It is still too bright for most stars." |
 | Lower | No line |
 
-- If the Moon is well up by day, a second sentence says "The Moon may be visible." The first sentence speaks only of stars, so both are true.
-- "What you would see by going outside" therefore means the true places, not the true brightness. The site does not claim more.
-- Uranus and Neptune, and the faintest stars, are drawn though the eye cannot see them from a town. The planets' cards say "You need a telescope" or "binoculars".
-- The line has a button, "See tonight", which moves the time to when it is dark.
-- A drawn daylight sky was the alternative. It would hide the stars for half of all visits, and the owner found Khagola's first one tacky.
+- If the Moon is well up by day, a second sentence says "The Moon may be visible."
+- "See tonight" moves the time to when the Sun is 16° down, or as dark as that night gets.
+- What gets worse: a visit by day opens on a sky with no stars. "See tonight", the search, which rings a thing even if it cannot be seen, and a switch in the menu that turns daylight off make up for it.
+- Red night mode keeps the sky dark at every hour, since a bright sky would defeat it.
 
 ### 2. Repeating the trial against the Rashtriya Panchang
 
@@ -119,7 +118,7 @@ The new site is live with the new look, real positions, named stars, constellati
 | Star places not moved from 1991 to now | Apply each star's own motion and precession. Test against Skyfield for years far apart |
 | Near the horizon, drawn and tested heights differ | Refraction is a separate, last step. Tests run without it |
 | A location rule is lost in the copy | Khagola's privacy tests come with the code |
-| Dark sky at noon taken for a fault | The daytime line |
+| A sky with no stars at noon taken for a fault | The daytime line and "See tonight" |
 
 **Tests before the phone:** the owner's seven bodies for 2 January 2027, 5:00 am; about 120 years and four places against DE440; stars against Skyfield; sizes and screenshots.
 
@@ -141,6 +140,18 @@ The new site is live with the new look, real positions, named stars, constellati
 - Rising and setting show the minute a clock would show, not the nearest minute.
 - The names of constellations appear when the view is fine enough for them, so a phone shows them after a pinch.
 
+**Changed after the owner's first look, 2026-12-28**
+
+They asked for proper daylight and an introduction, found the drawing cartoonish, and could not find the search.
+
+- Daylight, dusk and dawn, by the Sun's height.
+- Stars and planets are points of light, brighter or dimmer, not discs. Planets no longer grow into globes here.
+- The Moon shows its real face, from NASA's map, turned and lit as computed.
+- The Milky Way comes from the photograph in finer detail and its own colours. The photograph turned out to lie 3.8° off, so the first version had it out of place. It is now fitted to 63 bright stars.
+- The ground is solid, with a line of trees less than half a degree high. What has set shows through it only while it is chosen.
+- An introduction on the first visit, and again from the menu. That it was seen is the one thing the site stores.
+- Search is a labelled bar under the place name.
+
 **Record**
 
 Verified:
@@ -150,11 +161,13 @@ Verified:
 - Constellation lines: a program matched the stars on each of the 89 charts with ours, and found which stars the lines join. Every figure was then looked at over its chart, and those the program read wrongly were put right by hand. The charts of Mensa and Microscopium have no lines.
 - The location rules 1 to 9, by tests on the built site.
 - 22 screen sizes from 240x320 to 1440x900, larger text, and the engines of Chrome, Safari and Firefox, all emulated. Screenshots at 360x800, 800x360 and 1440x900.
-- The code before the sky shows is 149 KB, and a test holds it under 150. There is little room left, so what later steps add must load when it is opened.
+- Daylight, dusk, night and the daylight switch, by the colours on the screen. The turn of the Moon's face, against the library's separate reckoning of libration on 35 dates, within 0.5°.
+- The Milky Way's place: 58 of the 63 stars found in the photograph fall within 0.2° of the catalogue, and the Magellanic Clouds, the Andromeda galaxy and the Pleiades within half a degree.
+- The code before the sky shows is 149 KB, and a test holds it under 150. The cards' code comes just after. There is little room left, so what later steps add must load when it is opened.
 
 Not verified:
 
-- Any real phone: smoothness, heat, and how it looks outdoors at night. With the processor slowed six times, our code took about 2 ms a frame while dragging and 5 ms while sliding time (30 frames a second allow 33). The drawing itself could not be timed here.
+- Any real phone: smoothness, heat, and how it looks outdoors at night. With the processor slowed six times, our code took about 2 ms a frame while dragging and 5 ms while sliding time (30 frames a second allow 33). The drawing itself was timed only without a graphics chip: the new sky takes about a third longer than the first by night and twice as long by day. On a slow phone the site draws fewer pixels while moving.
 - The sky by eye against the real one.
 - Whether a screen reader finds the site comfortable to use.
 - Dates before 1900 or after 2100, which the site does not offer.

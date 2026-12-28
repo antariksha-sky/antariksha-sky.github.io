@@ -1,8 +1,10 @@
 import { readFileSync } from 'node:fs';
 import { Refraction } from 'astronomy-engine';
 import { describe, expect, it } from 'vitest';
-import type { Place, Star } from '../../src/engine/index.ts';
-import { asSeen, between, BODIES, constellationAt, direction, KM_PER_AU, lightSeconds, lightYears, moonLight, nextDark, refraction, riseSet, skyAt, toVector, whereIs, wordsFor } from '../../src/engine/index.ts';
+import type { Place, Star, Vector } from '../../src/engine/index.ts';
+import { Body, GeoVector, Libration } from 'astronomy-engine';
+import { constellationAt } from '../../src/engine/constellation.ts';
+import { asSeen, between, BODIES, direction, eyeLimit, KM_PER_AU, lightSeconds, lightYears, moonAxes, moonLight, nextDark, refraction, riseSet, skyAt, toVector, unit, whereIs, wordsFor } from '../../src/engine/index.ts';
 
 // Reference places are our own results from JPL's DE440, worked out with Skyfield, with no refraction.
 // They share no code with the site. See docs/SOURCES.md, "Used only for testing".
@@ -102,7 +104,7 @@ describe('rising and setting', () => {
 
   it('finds when it is dark, and says when it never is', () => {
     const dark = nextDark(HOME, at('2026-12-27T12:00')) ?? NaN;
-    expect(whereIs('sun', skyAt(dark, HOME)).altitude).toBeCloseTo(-12, 1);
+    expect(whereIs('sun', skyAt(dark, HOME)).altitude).toBeCloseTo(-16, 1);
     expect(dark).toBeLessThan(at('2026-12-27T19:00'));
     // Midsummer in Reykjavik and in Svalbard.
     expect(nextDark({ latitude: 78, longitude: 15 }, Date.UTC(2026, 5, 21))).toBeUndefined();
@@ -120,6 +122,32 @@ describe('what the cards tell', () => {
     const { lit, growing } = moonLight(at('2026-12-27T22:00'));
     expect(Math.round(lit * 100)).toBe(82);
     expect(growing).toBe(false);
+  });
+
+  it('turns the Moon’s face as its libration says', () => {
+    // The library's Libration comes from Meeus and its RotationAxis from the IAU, so they share no formulas.
+    const dot = (a: Vector, b: Vector) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+    for (let month = 0; month < 240; month += 7) {
+      const instant = Date.UTC(2015, month, 3 + (month % 25), 5);
+      const { front, east, north } = moonAxes(instant);
+      // From the Moon to the Earth's centre.
+      const { x, y, z } = GeoVector(Body.Moon, new Date(instant), false);
+      const earth = unit([-x, -y, -z]);
+      const { elat, elon } = Libration(new Date(instant));
+      expect((Math.asin(dot(earth, north)) * 180) / Math.PI).toBeCloseTo(elat, 0);
+      const longitude = (Math.atan2(dot(earth, east), dot(earth, front)) * 180) / Math.PI;
+      expect(Math.abs(longitude - ((elon + 540) % 360 - 180)), new Date(instant).toISOString()).toBeLessThan(0.2);
+    }
+  });
+
+  it('lets stars through as the Sun sinks', () => {
+    expect(eyeLimit(40)).toBe(-5);
+    expect(eyeLimit(0)).toBe(-5);
+    expect(eyeLimit(-6)).toBeCloseTo(0.8, 9);
+    expect(eyeLimit(-10.5)).toBeCloseTo(3.9, 9);
+    expect(eyeLimit(-18)).toBeCloseTo(6.5, 9);
+    expect(eyeLimit(-50)).toBe(6.5);
+    for (let h = 5; h > -20; h -= 0.1) expect(eyeLimit(h - 0.1)).toBeGreaterThanOrEqual(eyeLimit(h));
   });
 
   it('leaves a distance out when it was not measured well', () => {

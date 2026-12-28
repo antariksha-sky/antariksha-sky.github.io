@@ -93,11 +93,13 @@ interface Ready {
 }
 interface Stored { readonly buffers: Readonly<Record<string, WebGLBuffer>>; readonly order: WebGLBuffer | undefined }
 
+interface Picture { readonly image: HTMLImageElement | ImageData; readonly into: Uniform }
+
 export class Painter {
   private readonly gl: WebGLRenderingContext;
   private programs = new Map<string, Ready>();
   private stored = new Map<Shape, Stored>();
-  private pictures: { image: HTMLImageElement; into: Uniform }[] = [];
+  private pictures: Picture[] = [];
 
   /** Throws if WebGL is not available. */
   constructor(private readonly canvas: HTMLCanvasElement, smooth: boolean) {
@@ -119,28 +121,34 @@ export class Painter {
     this.canvas.height = Math.max(1, Math.floor(height));
   }
 
-  /** Loads a picture into a uniform. Until it is there, the uniform is empty and its drawing is left out. */
-  picture(url: string, into: Uniform, onReady: () => void): void {
+  /** Loads a picture into a uniform. Until it is there, the uniform is empty and its drawing is left out, or one plain grey takes its place. */
+  picture(url: string, into: Uniform, onReady: () => void, grey?: number): void {
+    const keep = (picture: Picture) => {
+      this.pictures = [...this.pictures.filter((other) => other.into !== into), picture];
+      this.store(picture);
+    };
+    if (grey !== undefined) keep({ into, image: new ImageData(new Uint8ClampedArray([grey, grey, grey, 255]), 1, 1) });
     const image = new Image();
     image.addEventListener('load', () => {
-      const picture = { image, into };
-      this.pictures.push(picture);
-      this.store(picture);
+      keep({ image, into });
       onReady();
     });
     image.src = url;
   }
 
-  private store({ image, into }: { image: HTMLImageElement; into: Uniform }): void {
+  private store({ image, into }: Picture): void {
     const { gl } = this;
+    if (into.value instanceof WebGLTexture) gl.deleteTexture(into.value);
     into.value = gl.createTexture();
     gl.bindTexture(gl.TEXTURE_2D, into.value);
     gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, 1);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image);
     for (const [name, value] of [
-      [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR],
+      [gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR],
       [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE],
     ] as const) gl.texParameteri(gl.TEXTURE_2D, name, value);
+    // Small copies, so that a picture drawn small does not sparkle. Its sides must be powers of two.
+    gl.generateMipmap(gl.TEXTURE_2D);
   }
 
   /** Draws on black, or on a thinner black over whatever the page has behind the canvas. */

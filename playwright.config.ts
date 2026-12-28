@@ -26,6 +26,8 @@ export default defineConfig({
   use: {
     baseURL: 'http://localhost:4173',
     timezoneId: 'Asia/Kolkata',
+    // The introduction was seen before, except in its own test.
+    storageState: { cookies: [], origins: [{ origin: 'http://localhost:4173', localStorage: [{ name: 'introduction-seen', value: 'yes' }] }] },
     // Without this a button that is not there holds a test up to its very end.
     actionTimeout: 15_000,
   },

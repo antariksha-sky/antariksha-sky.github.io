@@ -120,8 +120,10 @@ test('rule 5: keeps rounded coordinates in memory only', async ({ page }) => {
     html: document.documentElement.outerHTML,
   }));
   expect(kept).toMatchObject({
-    url: 'http://localhost:4173/', history: 'null', local: {}, session: {}, cookie: '', databases: [], caches: [], workers: 0,
+    url: 'http://localhost:4173/', history: 'null', session: {}, cookie: '', databases: [], caches: [], workers: 0,
   });
+  // Only that the introduction was seen.
+  expect(kept.local).toEqual({ 'introduction-seen': 'yes' });
   // Neither raw number appears anywhere, not even one digit past the rounding.
   for (const text of [kept.html, ...requests, ...logs]) {
     expect(text).not.toContain('26.187');

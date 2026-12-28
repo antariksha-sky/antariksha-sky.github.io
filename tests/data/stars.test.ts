@@ -5,7 +5,8 @@ import * as faint from '../../src/data/faint-stars.ts';
 import * as first from '../../src/data/stars.ts';
 import { unpack } from '../../src/data/unpack.ts';
 import type { Star } from '../../src/engine/index.ts';
-import { constellationAt, onSphere, starTrack } from '../../src/engine/index.ts';
+import { constellationAt } from '../../src/engine/constellation.ts';
+import { onSphere, starTrack } from '../../src/engine/index.ts';
 
 const stars = [first, faint].map((list) => unpack(list.STARS, list.NAMES));
 const all = stars.flat();

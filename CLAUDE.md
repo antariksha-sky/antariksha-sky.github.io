@@ -33,8 +33,8 @@ A free static website that opens on the real sky above the visitor now, by moder
 
 ## Look
 
-- The sky fills the screen and stays dark at every hour. What it says by day is in `docs/PLAN.md`, "Settled".
-- Near-black and soft white, with one calm blue that only marks what can be tapped or is selected. Reading pages follow the device's light or dark setting. No frames, textures or glow.
+- The sky fills the screen and looks natural, as an eye or a camera sees it: blue by day, coloured at dusk, stars as points of light, never cartoonish (owner, 2026-12-28). What it says by day is in `docs/PLAN.md`, "Settled".
+- Near-black and soft white, with one calm blue that only marks what can be tapped or is selected. Reading pages follow the device's light or dark setting. No frames, textures or glow around what is written.
 - Inter. No text under 12 px, most of it 15 px or more.
 - Four places in one bar at the bottom: Sky, Today, Events, Space. One card at a time, from the bottom, closed by a swipe or a tap on the sky.
 - Plain words first ("Low in the east"). Exact numbers are one tap further in.
@@ -68,7 +68,7 @@ A free static website that opens on the real sky above the visitor now, by moder
 6. Every page load starts without a location, even if the browser still holds a permission. Clear it on pagehide too.
 7. A website cannot revoke a browser permission. Never claim it expired. Say how to remove it.
 8. Always offer manual entry and the bundled town list. Refusal and failure get a clear message, and the site keeps working.
-9. No analytics, trackers, remote fonts or third-party requests at runtime. The privacy note says GitHub, as host, can see visitors' IP addresses.
+9. The only thing ever stored is that the introduction was seen. No analytics, trackers, remote fonts or third-party requests at runtime. The privacy note says GitHub, as host, can see visitors' IP addresses.
 10. Live location, motion lock and the camera keep the rules below. Nothing typed for a birth is saved or sent.
 11. Automated tests prove 1, 3, 5, 6 and 10.
 
