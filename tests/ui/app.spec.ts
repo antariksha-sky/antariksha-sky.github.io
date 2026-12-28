@@ -16,7 +16,8 @@ async function settle(page: Page): Promise<void> {
   const places = () => page.locator('#labels').evaluate((e) => [...e.children].map((c) => (c as HTMLElement).style.transform).join());
   for (let still = 0, before = ''; still < 3;) {
     await page.clock.runFor(500);
-    await page.evaluate(() => new Promise((done) => { const { port1, port2 } = new MessageChannel(); port1.onmessage = done; port2.postMessage(0); }));
+    // An observer reports in the browser's next real frame, after it has told the page of changed sizes.
+    await page.evaluate(() => new Promise<void>((done) => { new IntersectionObserver((_, seen) => { seen.disconnect(); done(); }).observe(document.body); }));
     const now = await places();
     still = now === before ? still + 1 : 0;
     before = now;
@@ -210,9 +211,12 @@ test('draws a star where it is said to be, near the horizon and centuries of mot
     await find(page, 'Sirius');
     for (let i = 0; i < 14; i++) await page.locator('#view').press('+');
     await settle(page);
-    const at = await middleOf(page.locator('.marker'));
-    const colors = await pixels(page, { x: Math.round(at.x) - 2, y: Math.round(at.y) - 2, width: 4, height: 4 });
-    expect(Math.min(...colors.filter((_, i) => i % 4 === 1)), time).toBeGreaterThan(120);
+    // Firefox may put the names on the screen a moment before the drawing, so look again if the star is not there yet.
+    await expect.poll(async () => {
+      const at = await middleOf(page.locator('.marker'));
+      const colors = await pixels(page, { x: Math.round(at.x) - 2, y: Math.round(at.y) - 2, width: 4, height: 4 });
+      return Math.min(...colors.filter((_, i) => i % 4 === 1));
+    }, { message: time, timeout: 10_000 }).toBeGreaterThan(120);
   }
 });
 
