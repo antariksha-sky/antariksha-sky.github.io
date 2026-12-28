@@ -30,7 +30,7 @@ for row in re.findall(r'<tr id="table_2_row[^>]*>(.*?)</tr>', page, re.S):
         names[int(cells[3])] = cells[0]
         places[int(cells[3])] = cells[13:15]
 
-lines = set(map(int, re.findall(r'\d+', ' '.join(re.findall(r"'([\d ,]+)'", open('src/data/constellations.ts').read())))))
+lines = set(map(int, re.findall(r'\d+', ' '.join(re.findall(r"'(\d[\d ,]*)'", open('src/data/constellations.ts').read())))))
 
 stars, left_out = [], []
 for row in csv.DictReader(open(catalogue, newline='')):

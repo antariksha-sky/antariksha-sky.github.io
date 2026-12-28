@@ -129,7 +129,8 @@ function constellationCard(index: number, sky: Sky, middle: Where): Card {
     kind: t('Constellation'),
     lines: [
       t('{0}.', placeInWords(middle)),
-      altitude < 0 ? t('You can’t see it now.') : dark ? t('Follow the blue lines from star to star.') : t('The sky is too bright to see it well now.'),
+      altitude < 0 ? t('You can’t see it now.') : !dark ? t('The sky is too bright to see it well now.')
+        : CONSTELLATIONS[index]?.[2].includes(' ') ? t('Follow the blue lines from star to star.') : t('Its stars are faint, and our source draws no lines between them.'),
     ],
     facts: [],
     exact: exactPlace(middle),

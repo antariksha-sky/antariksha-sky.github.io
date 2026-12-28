@@ -57,10 +57,11 @@ describe('the constellations', () => {
     const numbers = new Set(stars[0]?.map(({ hip }) => hip));
     for (const [id, , lines] of CONSTELLATIONS) {
       const used = [...new Set(lines.match(/\d+/g)?.map(Number))];
-      expect(used.length, id).toBeGreaterThan(1);
       for (const hip of used) expect(numbers, `${id} ${String(hip)}`).toContain(hip);
       const own = used.filter((hip) => { const star = byNumber.get(hip); return star && constellationAt(starTrack(star).at) === id; });
       expect(own.length / used.length, id).toBeGreaterThan(0.6);
+      // The IAU's charts of these two have no lines, only a name.
+      if (['Men', 'Mic'].includes(id)) { expect(used).toHaveLength(1); continue; }
       for (const path of lines.split(',')) expect(path.trim().split(' ').length, `${id}: ${path}`).toBeGreaterThan(1);
     }
   });

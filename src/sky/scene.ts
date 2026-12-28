@@ -163,9 +163,10 @@ export class SkyScene {
     const turning = () => this.turn;
 
     const byNumber = new Map(this.stars.map((star) => [star.hip, star]));
-    this.figures = CONSTELLATIONS.map(([, , lines]) => {
+    this.figures = CONSTELLATIONS.map(([id, , lines]) => {
       const paths = lines.split(',').map((path) => path.trim().split(' ').flatMap((hip) => byNumber.get(Number(hip)) ?? []));
-      const all = [...new Set(paths.flat())];
+      // Serpens lies on both sides of Ophiuchus, so its name goes with its head, the first line.
+      const all = [...new Set((id === 'Ser' ? paths.slice(0, 1) : paths).flat())];
       return { paths, middle: unit(all.map((star) => starTrack(star).at).reduce(add, [0, 0, 1e-9])) };
     });
     this.compass = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'].map((name, i) => {

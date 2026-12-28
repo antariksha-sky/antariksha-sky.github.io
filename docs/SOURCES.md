@@ -1,6 +1,6 @@
 # Sources
 
-Last updated 2026-12-27.
+Last updated 2026-12-28.
 
 Nothing goes into the site until its own terms have been read and clearly allow our use. A source that needs the owner to write to anyone, to ask permission or report back, is not used (owner, 2026-12-27). This is a careful reading of published terms, not a lawyer's opinion.
 
@@ -17,7 +17,7 @@ Those of step 1 are in the site. "Step" says when each first goes in.
 | Positions, rise and set, eclipses | [Astronomy Engine](https://github.com/cosinekitty/astronomy) 2.1.19 (npm `astronomy-engine`) | MIT. Read in the repository's LICENSE file | Keep the copyright and permission notice (Don Cross) | 1 |
 | Stars visible to the eye, with colours and distances | [ESA, Hipparcos catalogue](https://www.cosmos.esa.int/web/hipparcos/catalogues) (copy of 2026-10-27) and [ESA's archive terms](https://cosmos.esa.int/web/esdc/terms-and-conditions) | CC BY-NC 3.0 IGO. Any use that earns money, directly or not, needs ESA's leave. Must not imply ESA's endorsement | "Credit: ESA". Cite "ESA, 1997, The Hipparcos and Tycho Catalogues, ESA SP-1200", link the licence, and say what we changed | 1 |
 | Star names | [IAU Catalog of Star Names](https://exopla.net/star-names/modern-iau-star-names/) | "IAU-star names are free to use and not subject to copyright or intellectual property licensing." The site's texts on the names' history are separate, normally CC BY: we take the names only | None required. We name the IAU | 1 |
-| Constellation lines, drawn by us from the charts | [IAU constellation charts](https://iauarchive.eso.org/public/themes/constellations/), with the [IAU's usage page](https://iauarchive.eso.org/copyright/) | CC BY 4.0. The full credit must be clear, readable, unaltered and not hidden. The page says the IAU fixes no official figures, so ours are one set among several | "IAU and Sky & Telescope", with links. Check the exact wording on each chart when its lines are drawn. The patterns are Alan MacRobert's | 1 |
+| Constellation lines, drawn by us from the charts | [IAU constellation charts](https://iauarchive.eso.org/public/themes/constellations/), as kept on [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Andromeda_IAU.svg), with the [IAU's usage page](https://iauarchive.eso.org/copyright/) | Commons gives CC BY 3.0 for 86 of the 89 charts, and CC BY 4.0 for Crater, Cygnus and Mensa (its record of each file, read 2026-12-28). The IAU's page gives CC BY 4.0. Changing them is allowed. The page says the IAU fixes no official figures, so ours are one set among several | "IAU and Sky & Telescope magazine (Roger Sinnott & Rick Fienberg)", with links to the charts and the licence, and what we changed. The patterns are Alan MacRobert's | 1 |
 | Milky Way | [Panorama by ESO/S. Brunier](https://www.eso.org/public/images/eso0932a/), with [ESO's usage page](https://www.eso.org/public/copyright/?lang=da) | CC BY 4.0. Changing it is allowed. Credit clear, readable, wording unaltered, with an active link online | "ESO/S. Brunier" | 1 |
 | Towns | [GeoNames](http://www.geonames.org/export/) (copy of 2026-12-26) | CC BY 4.0, commercial use allowed, no warranty | Link to GeoNames | 1 |
 | Typeface, English | [Inter](https://github.com/rsms/inter), bundled from `@fontsource-variable/inter` | SIL Open Font License 1.1, read in the package and the repository. No reserved name in the notice | Bundle the licence and "The Inter Project Authors" | 1 |
@@ -57,6 +57,7 @@ None of these is used, since each would need asking. Until a source with clear t
 
 - **Stars.** Asked of ESA's archive on 2026-12-27, for every star of the Hipparcos catalogue to magnitude 8.0. `scripts/stars.py` keeps the 8,874 to magnitude 6.5, less three that the catalogue gives no place (HIP 31067, 78727 and 115125, the brightest of magnitude 4.16). A fourth, HIP 55203, has a name: its place is taken from the IAU's list below. What we changed: numbers rounded for packing (places to 0.1 arcsecond), and each star moved by its own motion to the date shown.
 - **Star names.** The page of the IAU's catalogue as it stood on 2026-12-27. 536 of its names belong to stars in our list. Only the names are taken, and the one place above, which falls under the page's CC BY. Pulcherrima is left out, because it shares its catalogue number with Izar.
+- **Constellation lines.** Read from the 89 charts (Serpens has two) as 1,280-pixel pictures from Wikimedia Commons, 2026-12-28. We kept only which stars the lines join, as Hipparcos numbers in `src/data/constellations.ts`. Where a chart's line ends between two close stars, we took one of them. A line shared by two constellations is drawn once. The charts of Mensa and Microscopium have no lines.
 - **Milky Way.** The picture made for Khagola from ESO's panorama: stars taken out, blurred, turned to the sky's axes, and dimmed.
 - **Towns.** 7,634 towns, as made for Khagola from GeoNames, without their Bengali names.
 

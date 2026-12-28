@@ -1,11 +1,11 @@
 # Plan
 
-Last updated 2026-12-27. This is the living copy of the owner's plan of 27 December 2026. Rules for working are in [CLAUDE.md](../CLAUDE.md), sources and terms in [SOURCES.md](SOURCES.md).
+Last updated 2026-12-28. This is the living copy of the owner's plan of 27 December 2026. Rules for working are in [CLAUDE.md](../CLAUDE.md), sources and terms in [SOURCES.md](SOURCES.md).
 
 | Step | Status | Needs first |
 |---|---|---|
 | 0. Plan and rules | Done 2026-12-27 | Nothing |
-| 1. The sky | Not started. Waits for the owner's OK | Step 0, and star data: see the step |
+| 1. The sky | Live since 2026-12-28. Waits for the owner's check on their phone, and their OK | Step 0 |
 | 2. Today and Events | Not started | Step 1, the panchang file, a source for meteor showers |
 | 3. Point at the sky | Not started | Step 1 |
 | 4. Birth sky, returns, birthdays, sharing | Not started | Steps 1 and 2 |
@@ -94,16 +94,15 @@ The new site is live with the new look, real positions, named stars, constellati
 | Position library and its accuracy | Yes: see [Checks](#checks-made-in-step-0) |
 | Terms of every source for this step | Yes, read |
 | Drawing code, town list, Milky Way picture | Yes, in Khagola |
-| Star list with distances and colours | No. Khagola has only faint stars, without distances or names. ESA's list must be fetched again |
-| Star names, constellation charts | No. To be fetched. The lines are then drawn by us, for 88 constellations |
-| Network access to ESA's archive, exopla.net and iauarchive.eso.org | Not known. JPL's and the panchang's sites were refused here. If these are too, the owner either allows them or attaches the files |
+| Star list with distances and colours | Yes, fetched from ESA 2026-12-27 |
+| Star names, constellation charts | Yes. The IAU's site was down, so the charts came from Wikimedia Commons |
 
 **Files touched**
 
 - New: `package.json`, `package-lock.json`, `tsconfig.json`, `tsconfig.engine.json`, `eslint.config.js`, `vite.config.ts`, `vitest.config.ts`, `playwright.config.ts`, `.gitignore`, `index.html`
 - `src/engine/`: the core (where is this, from this place, at this time), rise and set, constellation of a place, plain words for a direction
 - `src/data/`: stars, names, constellation lines, towns
-- `src/sky/`, `src/ui/`, `src/location/`, `src/text/`, `src/main.ts`, `src/style.css`
+- `src/sky/`, `src/ui/`, `src/location/`, `src/main.ts`, `src/style.css`
 - `scripts/`: how the star data is made
 - `tests/`: engine against JPL's values, location, text, and browser tests
 - `public/`: icon, licences, robots, sitemap. `public/index.html` is removed in the change that switches the workflow
@@ -133,6 +132,32 @@ The new site is live with the new look, real positions, named stars, constellati
 5. Tap the place, "Use my location", Continue. The phone should ask only now. Reload: it should be back at Kanchrapara.
 6. Turn the phone on its side. Is anything cut off?
 7. Try red night mode in the dark.
+
+**Chosen while building**
+
+- The bar at the bottom is left out until step 2, because only Sky exists. "Point at the sky" comes in step 3 and "Fly there" in step 5. A menu at the top right holds red night mode, privacy and credits.
+- Dates run from 1900 to 2100, the years that were checked.
+- A star's distance is shown only when its error is 10% or less. Otherwise the card says "Not well measured".
+- Rising and setting show the minute a clock would show, not the nearest minute.
+- The names of constellations appear when the view is fine enough for them, so a phone shows them after a pinch.
+
+**Record**
+
+Verified:
+
+- Positions: the owner's seven bodies for 2 January 2027, 5:00 am, within 0.02°. 968 places of nine bodies, 1900 to 2100, from four places on Earth, against JPL's DE440: within half an arcminute, and the Moon within 1.2 after 2040. 13 stars at 60 moments each against Skyfield: within 0.1.
+- For 27 December 2026: sunrise 6:15 am, sunset 4:59 pm, moonrise 8:42 pm, each within a minute of the owner's source. Jupiter's card gives the plan's figures.
+- Constellation lines: a program matched the stars on each of the 89 charts with ours, and found which stars the lines join. Every figure was then looked at over its chart, and those the program read wrongly were put right by hand. The charts of Mensa and Microscopium have no lines.
+- The location rules 1 to 9, by tests on the built site.
+- 22 screen sizes from 240x320 to 1440x900, larger text, and the engines of Chrome, Safari and Firefox, all emulated. Screenshots at 360x800, 800x360 and 1440x900.
+- The code before the sky shows is 149 KB, and a test holds it under 150. There is little room left, so what later steps add must load when it is opened.
+
+Not verified:
+
+- Any real phone: smoothness, heat, and how it looks outdoors at night. With the processor slowed six times, our code took about 2 ms a frame while dragging and 5 ms while sliding time (30 frames a second allow 33). The drawing itself could not be timed here.
+- The sky by eye against the real one.
+- Whether a screen reader finds the site comfortable to use.
+- Dates before 1900 or after 2100, which the site does not offer.
 
 ### Step 2. Today and Events
 
