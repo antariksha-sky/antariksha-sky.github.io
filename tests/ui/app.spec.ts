@@ -104,9 +104,11 @@ test('has a sky as light as the hour, and dark by day when asked', async ({ page
   // The Milky Way stands there then.
   expect(Math.max(...await strip())).toBeLessThan(blue * 0.75);
   await expect(page.locator('.label.star:visible').first()).toBeVisible();
-  await page.locator('#more-button').click();
-  await page.locator('#daylight').click();
-  await page.locator('#more-dialog .close').click();
+  await expect(page.locator('#day-text')).toContainText('Daylight is off here, so that the stars show.');
+  // The button beside the line does the same.
+  await page.locator('#show-stars').click();
+  await expect(page.locator('#daylight')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('#show-stars')).toHaveText('Show stars');
   await page.locator('#slider').fill(String(17 * 60 + 5));
   const dusk = Math.max(...await strip());
   expect(dusk).toBeLessThan(blue);

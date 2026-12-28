@@ -61,7 +61,7 @@ None of these is used, since each would need asking. Until a source with clear t
 - **Constellation lines.** Read from the 89 charts (Serpens has two) as 1,280-pixel pictures from Wikimedia Commons, 2026-12-28. We kept only which stars the lines join, as Hipparcos numbers in `src/data/constellations.ts`. Where a chart's line ends between two close stars, we took one of them. A line shared by two constellations is drawn once. The charts of Mensa and Microscopium have no lines.
 - **Milky Way.** Made by `scripts/pictures.py` from ESO's panorama `eso0932a.jpg` (6000x3000): stars taken out, two planets covered, blurred a little, made smaller, contrast changed, and turned to the sky's axes. The photograph lies 3.8° from true galactic axes, so it is turned by a fit to 63 bright stars. ESO's page asks that the credit not be "hidden or disassociated" from the picture, so it stands on the introduction as well as in the menu.
 - **The Moon's face.** Made by the same script: the side that faces the Earth, cut out and made smaller.
-- **Colours of the sky.** Worked out by us, with textbook-style values for how air, haze and ozone scatter light, adjusted by eye. The share that is scattered more than once, the bluer dusk and the exposure were set by eye. They are for looks, not for measuring.
+- **Colours of the sky.** Worked out by us, with textbook-style values for how air, haze and ozone scatter light, adjusted by eye. The share that is scattered more than once and the exposure were set by eye. They are for looks, not for measuring.
 - **Towns.** 7,634 towns, as made for Khagola from GeoNames, without their Bengali names.
 
 ## Copied from Khagola

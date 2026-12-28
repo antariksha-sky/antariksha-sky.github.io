@@ -141,8 +141,8 @@ describe('what the cards tell', () => {
   });
 
   it('lets stars through as the Sun sinks', () => {
-    expect(eyeLimit(40)).toBe(-5);
-    expect(eyeLimit(0)).toBe(-5);
+    expect(eyeLimit(40)).toBe(-7);
+    expect(eyeLimit(0)).toBe(-7);
     expect(eyeLimit(-6)).toBeCloseTo(0.8, 9);
     expect(eyeLimit(-10.5)).toBeCloseTo(3.9, 9);
     expect(eyeLimit(-18)).toBeCloseTo(6.5, 9);

@@ -32,6 +32,8 @@ const calm = () => reducedMotion.matches;
 let instant = Date.now();
 /** Whether the time shown follows the clock. */
 let live = true;
+/** Whether the sky brightens with the Sun. */
+let daylight = true;
 let sky: Sky;
 let stale = true;
 let scheduled = false;
@@ -87,7 +89,9 @@ function drawDayNote(): void {
   const sun = whereIs('sun', sky).altitude;
   const daytime = sun > -0.8;
   const moon = daytime && asSeen(whereIs('moon', sky)).altitude > 15 && moonCanShow();
-  const note = daytime ? t('It is daytime. The stars are there, but you can’t see them now.') : sun > STARS_FROM ? t('It is still too bright for most stars.') : '';
+  const note = daytime ? t(daylight ? 'It is daytime. The stars are there, but you can’t see them now.' : 'It is daytime. Daylight is off here, so that the stars show.')
+    : sun > STARS_FROM ? t('It is still too bright for most stars.') : '';
+  text('show-stars', daylight ? t('Show stars') : t('Show daylight'));
   byId('day-note').hidden = note === '';
   text('day-text', moon ? t('{0} The Moon may be visible.', note) : note);
 }
@@ -244,7 +248,7 @@ function firstLook(): void {
   look.azimuth = up?.azimuth ?? (session.state.place.latitude < 0 ? 0 : 180);
   // Keep some ground in view, so that it is clear which way is down.
   const half = (look.fov * (1 - coverTo[0] / view.clientHeight)) / 2;
-  look.altitude = Math.max(10, Math.min(half - 7, Math.max(24, up?.altitude ?? 0)));
+  look.altitude = Math.max(10, Math.min(half - 3, Math.max(24, up?.altitude ?? 0)));
 }
 
 try {
@@ -253,7 +257,7 @@ try {
 } catch {
   view.hidden = true;
   byId('fallback').hidden = false;
-  byId('search-button').hidden = true;
+  for (const id of ['search-button', 'show-stars', 'daylight']) byId(id).hidden = true;
 }
 showZone(session.state.place.zone);
 drawPlaceButton(session);
@@ -355,12 +359,14 @@ byId('red').addEventListener('click', () => {
   schedule();
 });
 
-byId('daylight').addEventListener('click', () => {
-  const on = byId('daylight').getAttribute('aria-pressed') !== 'true';
-  byId('daylight').setAttribute('aria-pressed', String(on));
-  scene?.setDaylight(on);
-  schedule();
-});
+for (const id of ['daylight', 'show-stars']) {
+  byId(id).addEventListener('click', () => {
+    daylight = !daylight;
+    byId('daylight').setAttribute('aria-pressed', String(daylight));
+    scene?.setDaylight(daylight);
+    refresh();
+  });
+}
 
 /** The introduction comes once. That it was seen is the only thing this site ever stores. */
 const intro = byId('intro');

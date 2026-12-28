@@ -76,7 +76,7 @@ export interface Drawing {
   readonly vertex: string;
   readonly fragment: string;
   readonly uniforms: Readonly<Record<string, Uniform>>;
-  /** Light that adds to what is behind it. Without it, a drawing covers by its opacity. */
+  /** Light that adds to what is behind it, without ever passing full brightness. Without it, a drawing covers by its opacity. */
   readonly glows?: boolean;
   /** Where it stands: a turning of the whole shape, or a flat square facing the eye. */
   readonly place: () => Turn | Spot;
@@ -171,7 +171,7 @@ export class Painter {
     const { buffers, order } = this.storedOf(shape);
     gl.useProgram(program);
     // Colours are kept multiplied by the opacity, as the page expects. Light adds to what is behind the canvas too.
-    if (glows) gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE, gl.ZERO, gl.ONE);
+    if (glows) gl.blendFuncSeparate(gl.ONE_MINUS_DST_COLOR, gl.ONE, gl.ZERO, gl.ONE);
     else gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
 
     gl.uniformMatrix4fv(locations['projectionMatrix'] ?? null, false, projection);

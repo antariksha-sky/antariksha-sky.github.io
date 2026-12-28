@@ -59,7 +59,7 @@ The plan's drawing shows three phone screens for Kanchrapara at 10 pm on 27 Dece
 
 - If the Moon is well up by day, a second sentence says "The Moon may be visible."
 - "See tonight" moves the time to when the Sun is 16° down, or as dark as that night gets.
-- What gets worse: a visit by day opens on a sky with no stars. "See tonight", the search, which rings a thing even if it cannot be seen, and a switch in the menu that turns daylight off make up for it.
+- What gets worse: a visit by day opens on a sky with no stars. "See tonight", the search, which rings a thing even if it cannot be seen, and "Show stars" beside the line, which turns daylight off, make up for it.
 - Red night mode keeps the sky dark at every hour, since a bright sky would defeat it.
 
 ### 2. Repeating the trial against the Rashtriya Panchang
@@ -148,7 +148,8 @@ They asked for proper daylight and an introduction, found the drawing cartoonish
 - Stars and planets are points of light, brighter or dimmer, not discs. Planets no longer grow into globes here.
 - The Moon shows its real face, from NASA's map, turned and lit as computed.
 - The Milky Way comes from the photograph in finer detail and its own colours. The photograph turned out to lie 3.8° off, so the first version had it out of place. It is now fitted to 63 bright stars.
-- The ground is solid, with a line of trees less than half a degree high. What has set shows through it only while it is chosen.
+- The ground is solid. What has set shows through it only while it is chosen.
+- After a second look the owner wanted Khagola's background. The colours of its sky, night and land are now used as they are: a deep blue night, more small stars, and land that fades into haze instead of green fields and trees.
 - An introduction on the first visit, and again from the menu. That it was seen is the one thing the site stores.
 - Search is a labelled bar under the place name.
 

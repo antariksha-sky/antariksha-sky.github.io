@@ -43,14 +43,14 @@ const FAR = 60;
 
 const numbers = (size: number, values: Iterable<number>) => [size, new Float32Array(values)] as const;
 
-/** Half a sphere, above (1) or below (-1) the horizon, with its rings closest at the horizon. The lower one reaches up a little, for the trees. */
+/** Half a sphere, above (1) or below (-1) the horizon, with its rings closest at the horizon. */
 function dome(side: 1 | -1, radius: number): Shape {
   // The colour of the ground differs only around the horizon, so it needs few rings.
   const [around, up] = [96, side > 0 ? 24 : 8];
   const positions: number[] = [];
   const index: number[] = [];
   for (let j = 0; j <= up; j++) {
-    const altitude = side > 0 ? 90 * (j / up) ** 2 : 1 - 91 * (j / up) ** 2;
+    const altitude = side > 0 ? 90 * (j / up) ** 2 : -90 * (j / up) ** 2;
     for (let i = 0; i <= around; i++) {
       positions.push(...scale(toVector({ altitude, azimuth: (i / around) * 360 }), radius));
       const a = j * (around + 1) + i;
@@ -405,9 +405,9 @@ export class SkyScene {
     this.air.uDaylight.value = day && height > -19 ? 1 : 0;
     this.air.uSun.value = day ? sun : [0, -1, 0];
     // An eye, or a camera, opens up as the light goes.
-    this.air.uExposure.value = 14 + 86 * clamp((0.2 - sun[1]) / 0.4, 0, 1) ** 1.5;
+    this.air.uExposure.value = 20 + 40 * clamp((0.12 - sun[1]) / 0.3, 0, 1) ** 2;
     this.air.uMoonlight.value = moonLight(sky.instant).lit * clamp(this.bodyLabels.moon.at[1] * 3, 0, 1) * this.dark.value;
-    this.milkyWay.value = this.dark.value > 0.02 ? 0.62 * this.dark.value ** 2 * (1 - 0.65 * this.air.uMoonlight.value) : null;
+    this.milkyWay.value = this.dark.value > 0.02 ? 0.75 * this.dark.value ** 3 * (1 - 0.65 * this.air.uMoonlight.value) : null;
     this.moon.uDay.value = day ? clamp((height + 8) / 9, 0, 1) : 0;
     this.sunLow.value = clamp(1 - height / 14, 0, 1) ** 1.5;
     if (Math.abs(sky.instant - this.measured) > 12 * HOUR) {
@@ -425,13 +425,13 @@ export class SkyScene {
     const point = POINT * clamp((0.09 / perPixel) ** 0.3, 1, 1.5);
     this.starScale.value = this.ratio * point;
     // Fainter stars come as the view gets finer, and as the sky gets darker.
-    this.limit.value = clamp(5.6 + 2.2 * Math.log2(0.11 / perPixel), 5.6, 8.2) - (6.5 - this.eye);
+    this.limit.value = clamp(6.6 + 1.8 * Math.log2(0.11 / perPixel), 6.5, 8.2) - (6.5 - this.eye);
     this.ground.value = this.chosen && this.vectorOf(this.chosen)[1] < 0 ? 0.72 : 1;
     const radius = Math.max(TRUE_RADIUS, MIN_RADIUS_PX * perPixel) * RAD * FAR;
     this.discs.sun.size = radius * shaders.SUN_REACH;
     this.discs.moon.size = radius * shaders.MOON_REACH;
     for (const [id, { magnitude, light, reach }] of this.planets) {
-      light.value = this.shows(magnitude) ? 10 ** (0.38 * (this.limit.value - 2.2 - magnitude)) : 0;
+      light.value = this.shows(magnitude) ? 10 ** (0.38 * (this.limit.value - 1.8 - magnitude)) : 0;
       reach.value = shaders.spread(light.value);
       this.discs[id].size = point * reach.value * perPixel * RAD * FAR;
     }

@@ -41,9 +41,9 @@ export function moonAxes(instant: number): { readonly front: Vector; readonly ea
  * most of the figures at the end of nautical twilight (12°), and everything at the end of twilight (18°).
  */
 export function eyeLimit(sunHeight: number): number {
-  const STEPS = [[0, -5], [-3, -3.5], [-6, 0.8], [-9, 3], [-12, 4.8], [-15, 6], [-18, 6.5]] as const;
+  const STEPS = [[0, -7], [-3, -4.5], [-6, 0.8], [-9, 3], [-12, 4.8], [-15, 6], [-18, 6.5]] as const;
   const next = STEPS.findIndex(([height]) => sunHeight > height);
-  if (next === 0) return -5;
+  if (next === 0) return -7;
   const [a, b] = [STEPS[next - 1], STEPS[next]];
   return a && b ? a[1] + ((b[1] - a[1]) * (a[0] - sunHeight)) / (a[0] - b[0]) : 6.5;
 }

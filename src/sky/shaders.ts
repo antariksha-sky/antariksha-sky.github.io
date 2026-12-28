@@ -88,7 +88,7 @@ void scatter(vec3 d) {
     vHaze += light * here.y;
   }
   // Light scattered more than once is mostly blue and fills the shadows. This share is a rough stand-in for it.
-  vGas = (vGas + 0.16 * depth.x * thinning(depth * 0.5 + vec3(1.0, 0.2, 25.0) * (1.5 - uSun.y)) * smoothstep(-0.17, 0.12, uSun.y)) * GAS;
+  vGas = (vGas + 0.10 * depth.x * thinning(depth * 0.5 + vec3(1.0, 0.2, 25.0) * (1.5 - uSun.y)) * smoothstep(-0.16, 0.25, uSun.y)) * GAS;
   vHaze *= HAZE;
 }`;
 
@@ -126,16 +126,13 @@ vec3 scattered(float c) {
   return vGas * gas + vHaze * haze;
 }
 vec3 tone(vec3 light) {
-  // Between day and night the light that is left overhead is bluer than one scattering makes it.
-  vec3 dusk = mix(vec3(0.76, 1.0, 1.12), vec3(1.0), clamp(uSun.y * 5.0 + 0.2, 0.0, 1.0));
-  return pow(1.0 - exp(-light * dusk * uExposure), vec3(1.0 / 2.2));
+  return pow(1.0 - exp(-light * uExposure), vec3(1.0 / 2.2));
 }
-/** Even the darkest night has a faint light of its own, more of it near the horizon, and more under the Moon. */
+/** The night is a deep blue, lighter near the horizon and under the Moon. */
 vec3 night(float y) {
-  float low = 1.0 - max(y, 0.0);
-  low *= low;
-  low *= low;
-  return mix(vec3(0.012, 0.016, 0.027), vec3(0.046, 0.056, 0.080), low) + uMoonlight * mix(vec3(0.012, 0.022, 0.048), vec3(0.030, 0.042, 0.066), low);
+  float high = 1.0 - max(y, 0.0);
+  float low = high * high * high;
+  return mix(vec3(0.016, 0.022, 0.060), vec3(0.045, 0.060, 0.115), low) + uMoonlight * mix(vec3(0.020, 0.032, 0.070), vec3(0.045, 0.060, 0.095), low);
 }
 /** The air above a direction. Laid over the night like a second light, so that dusk ends with no step. */
 vec3 air(float y, float c) {
@@ -149,45 +146,22 @@ void main() {
   gl_FragColor = paint(air(d.y, dot(d, uSun)) + (noise(gl_FragCoord.xy) - 0.5) / 255.0, 1.0);
 }`;
 
-/**
- * Open land with a far line of trees. It is only a drawing, the same everywhere, and the trees stand less than
- * half a degree high, so that they hide next to nothing. While something below the horizon is chosen, it is see-through.
- */
+/** Plain land, which by day fades into the colour of the air in front of it. While something below the horizon is chosen, it is see-through. */
 export const GROUND_FRAGMENT = /* glsl */ `${TONE}
 uniform float uClear;
-float smoothNoise(vec2 p) {
-  vec2 i = floor(p);
-  vec2 f = p - i;
-  f = f * f * (3.0 - 2.0 * f);
-  return mix(mix(noise(i), noise(i + vec2(1.0, 0.0)), f.x), mix(noise(i + vec2(0.0, 1.0)), noise(i + 1.0), f.x), f.y);
-}
 void main() {
   vec3 d = normalize(vDirection);
-  float w = fwidth(d.y);
-  float trees = 0.0;
-  if (d.y > -2.0 * w) {
-    vec2 around = normalize(d.xz);
-    trees = 0.0055 * (0.55 * smoothNoise(around * 14.0) * smoothNoise(around * 60.0 + 9.0) * 1.6 + 0.30 * smoothNoise(around * 260.0) + 0.15 * smoothNoise(around * 900.0));
+  float far = pow(1.0 + d.y, 5.0);
+  vec3 dark = mix(vec3(0.034, 0.026, 0.022), vec3(0.070, 0.058, 0.052), far) * (1.0 + uMoonlight);
+  vec3 color = dark * 0.66;
+  if (uDaylight > 0.5) {
+    vec3 level = normalize(vec3(d.x, 0.03, d.z));
+    vec3 land = mix(dark, vec3(0.300, 0.300, 0.245), smoothstep(-0.10, 0.45, uSun.y));
+    float haze = exp(d.y * 7.0);
+    // Deep in the night only the plain dark land is left, with no step on the way.
+    color = mix(color, mix(land, tone(scattered(dot(level, uSun))), haze * 0.88) * mix(0.80, 1.0, haze), smoothstep(-0.33, -0.20, uSun.y));
   }
-  float land = 1.0 - smoothstep(trees - w, trees + w, d.y);
-  if (land <= 0.0) discard;
-
-  float sun = uDaylight * smoothstep(-0.10, 0.40, uSun.y);
-  float down = max(-d.y, 0.0);
-  // The land as a flat plain, with fields that blur into each other far away.
-  vec2 at = d.xz / (down + 0.02);
-  float fields = 0.5;
-  if (sun > 0.0) fields = mix(0.5, smoothNoise(at * 1.7) * 0.55 + smoothNoise(at * 5.3) * 0.30 + smoothNoise(at * 17.0) * 0.15, smoothstep(0.0, 0.22, down));
-  vec3 grass = mix(vec3(0.15, 0.185, 0.095), vec3(0.33, 0.34, 0.19), fields);
-  vec3 tree = vec3(0.10, 0.135, 0.085);
-  float far = smoothstep(0.004, -0.004, d.y);
-  vec3 dark = vec3(0.012, 0.014, 0.017) * (1.0 + 0.8 * fields + 1.6 * uMoonlight);
-  vec3 color = mix(dark, mix(tree, grass, far), sun);
-  // What is far off fades into the colour of the air in front of it.
-  vec3 level = normalize(vec3(d.x, 0.03, d.z));
-  float haze = exp(-down * 9.0);
-  color = mix(color, air(0.03, dot(level, uSun)), mix(haze * 0.30, haze * 0.52, sun));
-  gl_FragColor = paint(color + (noise(gl_FragCoord.xy) - 0.5) / 255.0, land * uClear);
+  gl_FragColor = paint(color + (noise(gl_FragCoord.xy) - 0.5) / 255.0, uClear);
 }`;
 
 /** The place on the map is worked out at the corners only, since this covers the whole screen. */
@@ -202,7 +176,7 @@ export const MILKY_WAY_FRAGMENT = /* glsl */ `${PAINT}
 uniform sampler2D uMap;
 uniform float uGlow;
 varying vec2 vUv;
-void main() { gl_FragColor = paint(texture2D(uMap, vUv).rgb, uGlow); }`;
+void main() { gl_FragColor = paint(texture2D(uMap, vUv).rgb * vec3(0.78, 0.88, 1.12) * uGlow, 1.0); }`;
 
 /** How far the light of a point spreads on the screen, in units of its sharpness, for its strength. The same as in scene.ts. */
 export const spread = (light: number) => Math.sqrt(2 * Math.log(Math.max(1.5, light * 40))) * (1 + 2.2 * Math.min(1, Math.max(0, Math.log(light / 2) / 5)));
@@ -217,7 +191,7 @@ vec3 shine(vec3 tint, float light, float reach, float r) {
   float x = r * reach / (1.0 + 0.8 * strong);
   float edge = 1.0 - r;
   float halo = 0.45 * strong * edge * edge * edge * edge;
-  return 1.0 - exp(-tint * (light / (1.0 + light / 14.0) * exp(-0.5 * x * x) + halo));
+  return (1.0 - 0.25 * uRed) * (1.0 - exp(-tint * (light / (1.0 + light / 14.0) * exp(-0.5 * x * x) + halo)));
 }`;
 
 export const STAR_VERTEX = /* glsl */ `${SEEN}
@@ -234,7 +208,7 @@ void main() {
   float air = min(12.0, 1.0 / (max(height, 0.0) + 0.025 * exp(-11.0 * max(height, 0.0)))) - 1.0;
   float magnitude = aMagnitude + 0.10 * air;
   float shown = clamp((uLimit - magnitude) / 1.2, 0.0, 1.0);
-  vLight = shown * pow(10.0, 0.38 * (uLimit - 2.2 - magnitude));
+  vLight = shown * pow(10.0, 0.38 * (uLimit - 1.8 - magnitude));
   vReach = sqrt(2.0 * log(max(1.5, vLight * 40.0))) * (1.0 + 2.2 * clamp(log(max(vLight, 0.001) / 2.0) / 5.0, 0.0, 1.0));
   gl_PointSize = 2.0 * uScale * vReach;
   // Colour index: about -0.3 is blue-white, 0.6 is white, 1.6 is orange. To the eye the colours are faint.
