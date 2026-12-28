@@ -295,14 +295,15 @@ test('turns with a drag and the arrow keys, and zooms with the wheel', async ({ 
   await page.locator('#view').press('ArrowRight');
   await settle(page);
   expect((await middleOf(moon)).x - before.x).toBeLessThan(35);
-  const apart = async () => Math.abs((await middleOf(moon)).y - (await middleOf(page.locator('.label.body', { hasText: 'Mars' }))).y);
+  // A name may move from below its body to above it, but it always stands on its middle, so only the distance sideways tells.
+  const apart = async () => Math.abs((await middleOf(moon)).x - (await middleOf(page.locator('.label.body', { hasText: 'Mars' }))).x);
   const near = await apart();
   await page.mouse.move(before.x, before.y);
   // The test browser for the iPhone has no wheel.
   if (project.use.browserName === 'webkit') await page.locator('#view').press('+');
   else await page.mouse.wheel(0, -100);
   await settle(page);
-  expect(await apart()).toBeGreaterThan(near);
+  expect(await apart()).toBeGreaterThan(near * 1.1);
 });
 
 test('turns the whole screen dim red', async ({ page }) => {
