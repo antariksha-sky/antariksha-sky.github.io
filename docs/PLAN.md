@@ -168,7 +168,7 @@ Verified:
 
 Not verified:
 
-- Any real phone: smoothness, heat, and how it looks outdoors at night. With the processor slowed six times, our code took about 2 ms a frame while dragging and 5 ms while sliding time (30 frames a second allow 33). The drawing itself was timed only without a graphics chip: the new sky takes about a third longer than the first by night and twice as long by day. On a slow phone the site draws fewer pixels while moving.
+- Any real phone: smoothness, heat, and how it looks outdoors at night. With the processor slowed six times, our code took about 2 ms a frame while dragging and 5 ms while sliding time (30 frames a second allow 33). The drawing itself was timed only without a graphics chip: the new sky takes about 1.7 times as long as the first, day and night. On a slow phone the site draws fewer pixels while moving.
 - The sky by eye against the real one.
 - Whether a screen reader finds the site comfortable to use.
 - Dates before 1900 or after 2100, which the site does not offer.
